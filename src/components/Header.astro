@@ -3,6 +3,7 @@
 // and the mobile header (sticky bar, red quote bar, full-screen menu).
 // The desktop tiers show at >= 1024px, the mobile header below that.
 import { SITE, QUOTE_HREF, TRUCK_SERVICES, RV_SERVICES, NAV_LINKS } from '../data/site';
+import SocialIcon from './SocialIcon.astro';
 
 interface Props {
   /** Which top-level nav item is active: home | truck | rv | work | about | reviews | faq | contact | '' */
@@ -28,7 +29,7 @@ const groups = [
       <span>{SITE.hours}</span>
       <a class="t1-link" href={SITE.mapsUrl} target="_blank" rel="noopener">3907 Elaine Dr, Bryan, TX</a>
       {SITE.socials.map((s) => (
-        <a class="t1-social" href={s.href} aria-label={s.label} target="_blank" rel="noopener">{s.abbr}</a>
+        <a class="t1-social" href={s.href} aria-label={s.label} target="_blank" rel="noopener"><SocialIcon name={s.label} size={16} /></a>
       ))}
     </div>
   </div>
@@ -135,7 +136,7 @@ const groups = [
   .t1-right { display: flex; align-items: center; gap: 22px; color: #b5b5b5; font-weight: 400; }
   .t1-link { color: #b5b5b5; }
   .t1-link:hover { color: #fff; }
-  .t1-social { color: #b5b5b5; font-weight: 700; font-family: sans-serif; }
+  .t1-social { color: #b5b5b5; display: flex; align-items: center; }
   .t1-social:hover { color: var(--red-header); }
 
   /* Tier 2 */

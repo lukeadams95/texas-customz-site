@@ -1,5 +1,6 @@
 ---
 import { SITE, TRUCK_SERVICES, RV_SERVICES, QUICK_LINKS, QUOTE_HREF } from '../data/site';
+import SocialIcon from './SocialIcon.astro';
 const columns = [
   { title: 'Trucks & SUVs', links: TRUCK_SERVICES },
   { title: 'RVs, Motorhomes & Trailers', links: RV_SERVICES },
@@ -15,7 +16,7 @@ const columns = [
         <p class="tag">Your One Stop Custom Shop since 2004.</p>
         <div class="socials">
           {SITE.socials.map((s) => (
-            <a href={s.href} aria-label={s.label} target="_blank" rel="noopener">{s.abbr}</a>
+            <a href={s.href} aria-label={s.label} target="_blank" rel="noopener"><SocialIcon name={s.label} size={20} /></a>
           ))}
         </div>
       </div>

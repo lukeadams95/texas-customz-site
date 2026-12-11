@@ -1,0 +1,23 @@
+---
+// Facebook / Instagram glyphs. They use currentColor, so they follow the link's color and hover color.
+interface Props {
+  name: string; // 'Facebook' | 'Instagram'
+  size?: number;
+}
+const { name, size = 18 } = Astro.props;
+---
+
+{name === 'Facebook' ? (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="display:block">
+    <path
+      fill-rule="evenodd"
+      d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm1.6 21.9v-8.3h2.6l.4-3.1h-3V9.6c0-.9.3-1.5 1.5-1.5h1.6V5.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H7.9v3.1h2.6v8.2"
+    />
+  </svg>
+) : (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" style="display:block">
+    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+    <circle cx="12" cy="12" r="4.3" />
+    <circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none" />
+  </svg>
+)}

@@ -14,8 +14,8 @@ export const SITE = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=3907+Elaine+Dr+Bryan+TX+77808',
   logo: '/uploads/official-logo-1.webp',
   socials: [
-    { abbr: 'f', label: 'Facebook', href: 'https://www.facebook.com/Texas-Customs-114166938605250/' },
-    { abbr: 'ig', label: 'Instagram', href: 'https://www.instagram.com/texascustomz/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/Texas-Customs-114166938605250/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/texascustomz/' },
   ],
 };
 
