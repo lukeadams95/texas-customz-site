@@ -15,7 +15,7 @@ export const SITE = {
   logo: '/uploads/official-logo-1.webp',
   socials: [
     { label: 'Facebook', href: 'https://www.facebook.com/Texas-Customs-114166938605250/' },
-    { label: 'Instagram', href: 'https://www.instagram.com/texascustomz/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/texascustomz/?hl=en' },
   ],
 };
 
