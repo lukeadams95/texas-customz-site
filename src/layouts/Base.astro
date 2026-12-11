@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+import faqSchema from '../data/faq-schema.json';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Active top-level nav item, see Header.astro */
+  active: string;
+  /** Adds the FAQPage structured data (FAQ page only) */
+  faqSchema?: boolean;
+}
+const { title, description, active, faqSchema: withFaq = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  name: SITE.name,
+  slogan: SITE.tagline,
+  url: SITE.url,
+  telephone: '+1-979-778-0626',
+  foundingDate: '2004-07',
+  image: new URL(SITE.logo, SITE.url).href,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.street,
+    addressLocality: SITE.city,
+    addressRegion: SITE.region,
+    postalCode: SITE.zip,
+    addressCountry: 'US',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:30',
+      closes: '17:30',
+    },
+  ],
+  areaServed: ['Bryan, TX', 'College Station, TX', 'Brazos Valley'],
+  sameAs: SITE.socials.map((s) => s.href),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/uploads/for-hero-1.webp', SITE.url).href} />
+    <meta name="theme-color" content="#0b0b0b" />
+    <link rel="icon" type="image/webp" href={SITE.logo} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rock+Salt&family=Black+Ops+One&family=Lato:wght@400;700;900&family=Overpass:wght@500;700;800&family=JetBrains+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    {withFaq && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+  </head>
+  <body>
+    <div class="page">
+      <Header active={active} />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>
+
+<style>
+  .page { font-family: 'Lato', Helvetica, Arial, sans-serif; color: #141414; background: #f3f2ef; padding-bottom: var(--barPad); }
+</style>

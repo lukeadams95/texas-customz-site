@@ -1,25 +1,53 @@
-# CODING AGENTS: READ THIS FIRST
+# Texas Customs and Accessories website
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+A static [Astro](https://astro.build) build of the Texas Customs homepage design exported from Claude Design. It has 23 pages, a shared header and footer, and a small amount of vanilla JS.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+## Commands
 
-## What you should do — IMPORTANT
+| Command           | What it does                         |
+| ----------------- | ------------------------------------ |
+| `npm install`     | Install dependencies (Node 22.23+)   |
+| `npm run dev`     | Dev server at http://localhost:4321  |
+| `npm run build`   | Static site in `dist/`               |
+| `npm run preview` | Serve the built `dist/` locally      |
 
-**Read the chat transcripts first.** There are 3 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). Set the host's Node version to 22.
 
-**Read `project/Texas Customs Homepage.dc.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+## Where things live
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+```
+src/
+  data/site.ts          Phone, address, hours, socials, nav + service lists (edit once, used everywhere)
+  data/work.ts          Our Work projects + categories
+  data/faq-schema.json  FAQPage structured data (FAQ page only)
+  layouts/Base.astro    <head>, SEO meta, LocalBusiness schema, header/footer wrapper
+  components/
+    Header.astro        3-tier desktop header, mega-menus, mobile header + menu
+    Footer.astro        Footer + mobile sticky call bar
+    WorkGallery.astro   Filterable gallery + lightbox
+    sections/           Sections shared by many pages (service hero, CTA banner, review spotlight, ...)
+  pages/                One file per URL (services live under pages/services/)
+  scripts/site.ts       Menus, accordions, form prefill/submit, gallery
+  scripts/forms.ts      Form delivery hook (see below)
+  styles/global.css     Brand tokens, hover classes, responsive layout values
+public/uploads/         Images
+project/, chats/        Original Claude Design handoff (reference only, not built)
+```
 
-## About the design files
+### Styling approach
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+The page markup keeps the prototype's inline styles, so the site matches the design exactly. Values that change with screen size are CSS variables (for example `padding: var(--sidePad)`). They are defined mobile-first in the "Responsive layout values" block of `global.css`, with breakpoints at 640 / 760 / 900 / 1024 / 1100px. Hover and focus states are the `hv-*` and `fc-*` classes in the same file.
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+### URLs and query params
 
-## Bundle contents
+- `/request-a-quote/?vehicle=RV&service=rv-roof#quote-form` pre-selects the form. The homepage hero dropdown and every service page's quote buttons use this.
+- `/our-work/?category=trailers` pre-selects a gallery filter.
 
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `Texas Customs homepage design` project files (HTML prototypes, assets, components)
+## Forms
+
+The Request a Quote and Contact forms validate, then show their thank-you state, but **they don't send anything yet**. To connect Resend, add a server endpoint and call it from `sendForm()` in `src/scripts/forms.ts`. The file has instructions. Keep the API key on the server.
+
+## Content still to supply
+
+- Photo placeholders (striped blocks with `[ ... ]` labels) mark spots waiting for real shop photos.
+- Social links in `src/data/site.ts` were copied from the design. Confirm them with the client.

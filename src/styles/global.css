@@ -1,0 +1,317 @@
+/* Texas Customs and Accessories: global styles.
+   Brand tokens, base element styles, shared hover/transition classes, and the
+   responsive layout values (see "Responsive layout values" below). */
+
+:root {
+  --red: #bf212e;        /* section / brand red */
+  --red-header: #d3202a; /* header + nav red */
+  --red-dark: #a91c28;
+  --black: #0b0b0b;
+  --charcoal: #2c2c2c;
+  --off-white: #f2f0ec;
+
+  --font-ui: 'Overpass', sans-serif;          /* nav, buttons, labels */
+  --font-body: 'Lato', sans-serif;            /* reading text */
+  --font-script: 'Rock Salt', cursive;        /* kickers + section titles */
+  --font-display: 'Black Ops One', cursive;   /* hero headline, big callouts */
+  --font-mono: 'JetBrains Mono', monospace;   /* photo placeholder labels */
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #0e0e0e; font-family: 'Lato', Helvetica, Arial, sans-serif; color: #141414; }
+*, *::before, *::after { box-sizing: border-box; }
+a { color: #d3202a; text-decoration: none; }
+a:hover { color: #a8141c; }
+input, select, textarea { font-family: inherit; }
+[hidden] { display: none !important; }
+
+/* Marquee band */
+@keyframes tc-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tc-track { animation: tc-marquee 40s linear infinite; }
+.tc-band:hover .tc-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .tc-track { animation: none; width: 100%; justify-content: center; }
+  .tc-grp { flex-wrap: wrap; justify-content: center; }
+  .tc-grp[aria-hidden] { display: none; }
+}
+
+/* Card / tile hover effects (desktop only) */
+.tc-img { transition: transform .5s ease; }
+.tc-arr { transition: transform .25s ease; }
+.tc-card { transition: border-color .25s ease; }
+.tc-svc { transition: transform .25s ease, box-shadow .25s ease; }
+.tc-simg { transition: transform .5s ease; }
+.tc-bar { transition: height .2s ease; }
+.tc-slink { transition: color .2s ease; }
+.tc-pt { transition: background .2s ease; }
+.tc-ptbar { transition: opacity .2s ease; }
+.tc-timg { transition: transform .5s ease; }
+.tc-tdark, .tc-tbd, .tc-tarr { transition: opacity .25s ease; }
+.tc-rv { transition: transform .25s ease, box-shadow .25s ease; }
+@media (hover: hover) and (min-width: 1024px) {
+  .tc-card:hover { border-color: #bf212e !important; }
+  .tc-card:hover .tc-img { transform: scale(1.05); }
+  .tc-card:hover .tc-arr { transform: translateX(6px); }
+  .tc-svc:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(0,0,0,.4) !important; }
+  .tc-svc:hover .tc-simg { transform: scale(1.05); }
+  .tc-svc:hover .tc-bar { height: 6px; }
+  .tc-svc:hover .tc-slink { color: #bf212e !important; }
+  .tc-svc:hover .tc-arr { transform: translateX(6px); }
+  .tc-pt:hover { background: #151515; }
+  .tc-pt:hover .tc-ptbar { opacity: 1 !important; }
+  .tc-tile:hover .tc-timg { transform: scale(1.06); }
+  .tc-tile:hover .tc-tdark, .tc-tile:hover .tc-tbd, .tc-tile:hover .tc-tarr { opacity: 1 !important; }
+  .tc-rv:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0,0,0,.16) !important; }
+}
+
+/* FAQ page category nav (active item follows scroll) */
+.faq-cat { color: #0b0b0b; border: var(--faq-cat-border); border-left: var(--faq-cat-bar); }
+.faq-cat.is-active { color: #bf212e; border: var(--faq-cat-border-on); border-left: var(--faq-cat-bar-on); }
+
+/* Masonry columns (reviews) */
+.tc-mas { column-count: 3; column-gap: 24px; }
+@media (max-width: 1023px) { .tc-mas { column-count: 2; } }
+@media (max-width: 640px) { .tc-mas { column-count: 1; } }
+.tc-mas2 { column-count: 2; column-gap: 28px; }
+@media (max-width: 760px) { .tc-mas2 { column-count: 1; } }
+
+/* Hover / focus states used by inline-styled elements (hv-* = :hover, fc-* = :focus) */
+.hv-1f6476:hover{color:#fff !important}
+.hv-d2ef32:hover{color:#d3202a !important}
+.hv-4495af:hover{color:#d3202a !important;border-bottom-color:#d3202a !important}
+.hv-194b89:hover{background:#a8141c !important;color:#fff !important}
+.hv-491285:hover{background:#a01a26 !important;color:#fff !important}
+.hv-bf0a34:hover{color:#ff4a58 !important}
+.hv-9e1c9d:hover{background:#a91c28 !important;border-color:#a91c28 !important;color:#fff !important}
+.hv-c8a7a5:hover{background:#fff !important;color:#0b0b0b !important}
+.hv-78b7bb:hover{background:#fff !important;color:#bf212e !important}
+.hv-d88d57:hover{background:#0b0b0b !important;color:#fff !important}
+.hv-f6510a:hover{background:#2c2c2c !important;border-color:#2c2c2c !important;color:#fff !important}
+.hv-565eeb:hover{background:#fff !important;border-color:#fff !important;color:#bf212e !important}
+.hv-b78d72:hover{color:#bf212e !important}
+.hv-fb9e37:hover{background:#a91c28 !important}
+.hv-8fe276:hover{background:#a91c28 !important;border-color:#a91c28 !important}
+.hv-8b58b0:hover{background:#bf212e !important;border-color:#bf212e !important;color:#fff !important}
+.hv-70eb37:hover{background:#d3202a !important;border-color:#d3202a !important;color:#fff !important}
+.fc-8c955a:focus{border-color:#bf212e !important;box-shadow:inset 0 0 0 1px #bf212e !important;outline:none !important}
+.hv-1b54df:hover{border-color:#bf212e !important}
+.hv-c86d18:hover{background:#0b0b0b !important}
+.hv-a6badf:hover{color:#a91c28 !important}
+.hv-e1724c:hover{border-left-color:#bf212e !important;color:#bf212e !important}
+.fc-3ed5e6:focus{border-left-color:#bf212e !important;color:#bf212e !important}
+.hv-0e310b:hover{background:#bf212e !important;border-color:#bf212e !important}
+.hv-ffec07:hover{background:#a91c28 !important;border-color:#a91c28 !important;color:#0b0b0b !important}
+
+/* Responsive layout values.
+   Inline styles reference these as var(--name). Mobile first; breakpoints at
+   640 / 760 / 900 / 1024 (desktop header) / 1100px. */
+:root {
+  --deskDisplay: none;
+  --sidePad: 20px;
+  --mobDisplay: flex;
+  --heroH: auto;
+  --heroMinH: 0;
+  --heroMaxH: none;
+  --heroImgPos: 45% 60%;
+  --heroLeftA: .8;
+  --heroMidA: .6;
+  --heroRightA: .5;
+  --heroPad: 48px 20px;
+  --heroH1: 50px;
+  --callOutlineDisplay: flex;
+  --mqH: 52px;
+  --mqSize: 24px;
+  --mqGap: 18px;
+  --waysPad: 72px;
+  --waysCardH: 440px;
+  --svcCols: 1;
+  --diffPad: 72px;
+  --diffCols: minmax(0,1fr);
+  --diffGap: 48px;
+  --photoPadR: 20px;
+  --diffPhotoH: 380px;
+  --badgeOff: -8px;
+  --quoteSize: 22px;
+  --ctaDir: column;
+  --ctaW: 100%;
+  --sensPad: 64px;
+  --sensIconDisplay: none;
+  --sensBasis: 100%;
+  --sensH: 28px;
+  --sensBtnW: 100%;
+  --rvCols: minmax(0,1fr);
+  --rvH: 38px;
+  --stepDir: column;
+  --stepPad: 16px 0;
+  --stepBorderL: 0;
+  --stepBorderT: 1px solid rgba(255,255,255,.3);
+  --workCols: 1;
+  --g-gc: span 1;
+  --g-gr: span 1;
+  --g-mh: 340px;
+  --ctaPad: 64px;
+  --ctaTitle: 36px;
+  --footCols: minmax(0,1fr);
+  --barDisplay: flex;
+  --barPad: 60px;
+  --pgHeroH: 300px;
+  --pgTitle: 40px;
+  --pgPad: 64px;
+  --cCols: minmax(0,1fr);
+  --cardPad: 24px;
+  --fCols: 1fr;
+  --sbPos: static;
+  --stepsPad: 72px;
+  --stepsTitle: 34px;
+  --stepCols: 1fr;
+  --k3Cols: minmax(0,1fr);
+  --k2Cols: minmax(0,1fr);
+  --liftTitle: 38px;
+  --introCols: minmax(0,1fr);
+  --g2: 1fr;
+  --g3: 1fr;
+  --g4: 1fr;
+  --lStepPad: 24px 20px;
+  --rvTitle: 30px;
+  --legalPad: 56px;
+  --legalCols: minmax(0,1fr);
+  --legalTocDisp: none;
+  --thenCols: minmax(0,1fr);
+  --arrowRot: 90deg;
+  --visitTitle: 34px;
+  --gbCols: minmax(0,1fr);
+  --gbJustify: flex-start;
+  --faqCols: minmax(0,1fr);
+  --catPos: static;
+  --catDir: row;
+  --catGap: 10px;
+  --catOv: auto;
+  --catPb: 8px;
+  --faq-cat-border-on: 1px solid #bf212e;
+  --faq-cat-bar-on: 1px solid #bf212e;
+  --faq-cat-pad: 10px 14px;
+  --faq-cat-ws: nowrap;
+  --faq-cat-bg: #fff;
+  --faq-cat-border: 1px solid #cfcfcf;
+  --faq-cat-bar: 1px solid #cfcfcf;
+  --faqPad: 18px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --svcCols: 2;
+    --workCols: 2;
+    --g-gc: span 2;
+    --g-gr: span 2;
+    --fCols: 1fr 1fr;
+    --g3: 1fr 1fr;
+    --g4: 1fr 1fr;
+  }
+}
+
+@media (min-width: 760px) {
+  :root {
+    --sidePad: 32px;
+    --heroH: 70vh;
+    --heroMinH: 560px;
+    --heroMaxH: 720px;
+    --heroImgPos: center 60%;
+    --heroLeftA: .9;
+    --heroMidA: .72;
+    --heroRightA: .3;
+    --heroPad: 24px 32px;
+    --heroH1: clamp(64px,7vw,96px);
+    --callOutlineDisplay: none;
+    --mqH: 64px;
+    --mqSize: 34px;
+    --mqGap: 30px;
+    --waysPad: 110px;
+    --waysCardH: 560px;
+    --diffPad: 120px;
+    --quoteSize: 26px;
+    --ctaDir: row;
+    --ctaW: auto;
+    --sensPad: 88px;
+    --sensBasis: 480px;
+    --sensH: 40px;
+    --sensBtnW: auto;
+    --rvH: clamp(38px,4.6vw,56px);
+    --stepDir: row;
+    --stepPad: 18px 18px;
+    --stepBorderL: 1px solid rgba(255,255,255,.3);
+    --stepBorderT: 0;
+    --g-mh: 0;
+    --ctaPad: 88px;
+    --ctaTitle: 52px;
+    --footCols: repeat(3,minmax(0,1fr));
+    --barDisplay: none;
+    --barPad: 0;
+    --pgHeroH: 420px;
+    --pgTitle: 64px;
+    --pgPad: 100px;
+    --cardPad: 40px;
+    --stepsPad: 90px;
+    --stepsTitle: 48px;
+    --stepCols: repeat(3,1fr);
+    --k3Cols: repeat(3,minmax(0,1fr));
+    --liftTitle: 60px;
+    --g2: 1fr 1fr;
+    --lStepPad: 28px 24px;
+    --rvTitle: 48px;
+    --visitTitle: 44px;
+    --faqPad: 28px;
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --k2Cols: minmax(0,1fr) minmax(0,1fr);
+    --introCols: minmax(0,1.22fr) minmax(0,1fr);
+    --legalPad: 90px;
+    --legalCols: minmax(0,26fr) minmax(0,74fr);
+    --legalTocDisp: flex;
+    --thenCols: minmax(0,1fr) auto minmax(0,1fr);
+    --arrowRot: 0deg;
+    --gbCols: minmax(0,1fr) auto;
+    --gbJustify: flex-end;
+    --faqCols: minmax(0,26fr) minmax(0,74fr);
+    --catPos: sticky;
+    --catDir: column;
+    --catGap: 8px;
+    --catOv: visible;
+    --catPb: 0;
+    --faq-cat-border-on: 0;
+    --faq-cat-bar-on: 3px solid #bf212e;
+    --faq-cat-pad: 10px 16px;
+    --faq-cat-ws: normal;
+    --faq-cat-bg: transparent;
+    --faq-cat-border: 0;
+    --faq-cat-bar: 3px solid #cfcfcf;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --deskDisplay: flex;
+    --mobDisplay: none;
+    --diffCols: minmax(0,.45fr) minmax(0,.55fr);
+    --diffGap: 72px;
+    --photoPadR: 32px;
+    --diffPhotoH: 600px;
+    --badgeOff: -32px;
+    --rvCols: minmax(0,1fr) minmax(0,1fr);
+    --workCols: 4;
+    --footCols: minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1.1fr);
+    --cCols: minmax(0,1.63fr) minmax(0,1fr);
+    --sbPos: sticky;
+    --g3: repeat(3,minmax(0,1fr));
+    --g4: repeat(4,minmax(0,1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --svcCols: 4;
+    --sensIconDisplay: block;
+  }
+}

@@ -1,0 +1,86 @@
+---
+import { SITE, TRUCK_SERVICES, RV_SERVICES, QUICK_LINKS, QUOTE_HREF } from '../data/site';
+const columns = [
+  { title: 'Trucks & SUVs', links: TRUCK_SERVICES },
+  { title: 'RVs, Motorhomes & Trailers', links: RV_SERVICES },
+  { title: 'Quick Links', links: QUICK_LINKS },
+];
+---
+
+<footer class="footer">
+  <div class="inner">
+    <div class="cols">
+      <div>
+        <div class="logo"><img src={SITE.logo} alt="Texas Customz" width="172" height="84" /></div>
+        <p class="tag">Your One Stop Custom Shop since 2004.</p>
+        <div class="socials">
+          {SITE.socials.map((s) => (
+            <a href={s.href} aria-label={s.label} target="_blank" rel="noopener">{s.abbr}</a>
+          ))}
+        </div>
+      </div>
+      {columns.map((c) => (
+        <div>
+          <div class="col-title">{c.title}</div>
+          {c.links.map((l) => <a class="col-link" href={l.href}>{l.label}</a>)}
+        </div>
+      ))}
+      <div>
+        <div class="col-title">Visit the Shop</div>
+        <div class="visit">
+          {SITE.street}<br />{SITE.city}, {SITE.region} {SITE.zip}<br />
+          <a href={SITE.phoneHref} class="phone">{SITE.phone}</a><br />
+          Monday–Friday<br />8:30am–5:30pm
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div>© {SITE.name}</div>
+      <div class="legal">
+        <a class="col-link-plain" href="/privacy-policy/">Privacy Policy</a>
+        <a class="col-link-plain" href="/terms/">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile sticky call bar (< 760px) -->
+<div class="call-bar">
+  <a href={SITE.phoneHref} class="cb-call">Call {SITE.phone}</a>
+  <a href={QUOTE_HREF} class="cb-quote">Get a Quote</a>
+</div>
+
+<style>
+  .footer { background: #0b0b0b; color: #cfcfcf; padding: clamp(48px, 6vw, 72px) 24px var(--sidePad); border-top: 4px solid var(--red-header); }
+  .inner { max-width: 1320px; margin: 0 auto; }
+  .cols { display: grid; grid-template-columns: var(--footCols); gap: 40px; }
+  .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .logo img { display: block; height: 84px; width: auto; }
+  .tag { margin: 0 0 18px; font-size: 16px; line-height: 1.5; }
+  .socials { display: flex; gap: 10px; }
+  .socials a {
+    width: 44px; height: 44px; border: 2px solid #444; color: #fff; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-ui); font-weight: 700; font-size: 16px;
+  }
+  .socials a:hover { background: var(--red-header); border-color: var(--red-header); color: #fff; }
+  .col-title { font-family: var(--font-script); font-weight: 400; line-height: 1.4; color: var(--red); font-size: 18px; margin-bottom: 16px; }
+  .col-link { display: block; color: #cfcfcf; padding: 5px 0; font-size: 15px; }
+  .col-link:hover, .col-link-plain:hover { color: #fff; }
+  .visit { font-size: 15px; line-height: 1.6; }
+  .phone { color: #fff; font-family: var(--font-ui); font-weight: 600; font-size: 20px; display: inline-block; margin: 8px 0; }
+  .bottom {
+    margin-top: 44px; padding-top: 20px; border-top: 1px solid #2c2c2c; display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 10px 24px; font-size: 14px; color: #8f8f8f;
+  }
+  .legal { display: flex; gap: 18px; }
+  .col-link-plain { color: #8f8f8f; }
+
+  .call-bar { display: var(--barDisplay); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #0e0e0e; border-top: 3px solid var(--red-header); }
+  .cb-call, .cb-quote {
+    color: #fff; text-align: center; font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
+    font-size: 17px; padding: 16px 8px;
+  }
+  .cb-call { flex: 1.4; background: var(--red-header); }
+  .cb-quote { flex: 1; }
+  .cb-call:hover, .cb-quote:hover { color: #fff; }
+</style>
