@@ -215,3 +215,13 @@ if (work) {
     else if (e.key === 'ArrowLeft') show(idx - 1);
   });
 }
+
+/* ---------- Home links: on the homepage, scroll to top instead of reloading ---------- */
+if (location.pathname === '/') {
+  $$<HTMLAnchorElement>('a[href="/"]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }),
+  );
+}

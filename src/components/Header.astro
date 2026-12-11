@@ -11,7 +11,7 @@ interface Props {
 const { active } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const isHome = active === 'home';
-const homeHref = isHome ? '#top' : '/#top';
+const homeHref = '/';
 const isCurrent = (href: string) => href === path;
 
 const groups = [
@@ -53,7 +53,7 @@ const groups = [
   <div class="wrap nav-wrap">
     <div class="nav-links">
       <div class="nav-logo"><img src={SITE.logo} alt="Texas Customz" width="82" height="40" style="height:40px" /></div>
-      <a href={homeHref} class:list={['nav-item', { active: isHome }]} aria-current={isHome ? 'page' : undefined}>Home</a>
+      <a href={homeHref} class:list={['nav-item', 'nav-home', { active: isHome }]} aria-current={isHome ? 'page' : undefined}>Home</a>
       {groups.map((g) => (
         <div class="dd" data-dd={g.key}>
           <button type="button" class:list={['nav-item', { active: active === g.key }]} aria-haspopup="true" aria-expanded="false" aria-controls={`dd-${g.key}`} data-dd-toggle>
@@ -162,8 +162,8 @@ const groups = [
   }
   .nav-item:hover, .nav-item[aria-expanded='true'] { color: var(--red-header); border-bottom-color: var(--red-header); }
   .nav-item.active { color: var(--red-header); border-bottom-color: var(--red-header); }
-  a.nav-item[href$='#top'].active { color: #fff; }
-  a.nav-item[href$='#top'].active:hover { color: var(--red-header); }
+  a.nav-home.active { color: #fff; }
+  a.nav-home.active:hover { color: var(--red-header); }
   .caret { font-size: 10px; }
   .nav-quote {
     font-family: var(--font-ui); text-transform: uppercase; background: var(--red-header); color: #fff; display: flex; align-items: center;
