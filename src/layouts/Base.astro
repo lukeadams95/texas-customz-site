@@ -68,6 +68,16 @@ const business = {
       href="https://fonts.googleapis.com/css2?family=Rock+Salt&family=Black+Ops+One&family=Lato:wght@400;700;900&family=Overpass:wght@500;700;800&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
+    <!-- Feedbucket (client feedback widget): staging domain only -->
+    <script is:inline type="text/javascript">
+      if (location.hostname === 'texas-customz-site.pages.dev') {
+        (function (k) {
+          let s = document.createElement('script'); s.defer = true;
+          s.src = 'https://cdn.feedbucket.app/assets/feedbucket.js';
+          s.dataset.feedbucket = k; document.head.appendChild(s);
+        })('q9jFvm7LcsLN1wpJQyPB');
+      }
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
     {withFaq && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   </head>
