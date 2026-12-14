@@ -171,13 +171,25 @@ const work = $('[data-work]');
 if (work) {
   const tiles = $$<HTMLAnchorElement>('.tile', work);
   const chips = $$<HTMLButtonElement>('[data-filter]', work);
+  const more = $<HTMLButtonElement>('[data-more]', work);
+  const PAGE = 24;
+  let matching = tiles;
+  let shown = PAGE;
   let visible = tiles;
+  const render = () => {
+    tiles.forEach((t) => { t.hidden = true; });
+    visible = matching.slice(0, shown);
+    visible.forEach((t) => { t.hidden = false; });
+    if (more) more.hidden = shown >= matching.length;
+  };
   const filter = (key: string) => {
     if (!chips.some((c) => c.dataset.filter === key)) key = 'all';
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === key)));
-    tiles.forEach((t) => { t.hidden = key !== 'all' && t.dataset.cat !== key; });
-    visible = tiles.filter((t) => !t.hidden);
+    matching = tiles.filter((t) => key === 'all' || t.dataset.cat === key);
+    shown = PAGE;
+    render();
   };
+  more?.addEventListener('click', () => { shown += PAGE; render(); });
   chips.forEach((c) => c.addEventListener('click', () => filter(c.dataset.filter!)));
   filter(params.get('category') ?? 'all');
 

@@ -20,7 +20,7 @@ const chips = [{ key: 'all', label: 'All' }, ...WORK_CATEGORIES.filter((c) => pr
       {PROJECTS.map((p, i) => (
         <a class="tc-tile tile" href={p.image ?? '#'} data-cat={p.cat} data-index={i} data-title={p.title} data-label={labelOf[p.cat]} data-image={p.image}>
           <div class="tc-timg layer stripes"></div>
-          {p.image && <div class="tc-timg layer photo" role="img" aria-label={p.title} style={`background-image:url(${p.image})`}></div>}
+          {p.image && <img class="tc-timg layer photo" src={p.thumb ?? p.image} alt={p.title} loading="lazy" decoding="async" />}
           <span class="ph">[ Photo — {p.title} ]</span>
           <div class="fade"></div>
           <div class="tc-tdark dark"></div>
@@ -33,6 +33,7 @@ const chips = [{ key: 'all', label: 'All' }, ...WORK_CATEGORIES.filter((c) => pr
         </a>
       ))}
     </div>
+    <div class="more-wrap"><button type="button" class="more" data-more hidden>Load more</button></div>
   </div>
 </section>
 
@@ -70,9 +71,16 @@ const chips = [{ key: 'all', label: 'All' }, ...WORK_CATEGORIES.filter((c) => pr
   .grid { display: grid; grid-template-columns: var(--g3); gap: 12px; }
   .tile { position: relative; display: block; overflow: hidden; background: #1a1a1a; height: 300px; }
   .tile[hidden] { display: none; }
+  .more-wrap { display: flex; justify-content: center; margin-top: 40px; }
+  .more {
+    font-family: var(--font-ui); font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: .06em; color: #fff;
+    border: 2px solid #fff; background: transparent; padding: 16px 32px; cursor: pointer;
+  }
+  .more:hover { background: var(--red); border-color: var(--red); }
+  .more[hidden] { display: none; }
   .layer { position: absolute; inset: 0; }
   .stripes { background: repeating-linear-gradient(135deg, #1a1a1a 0 14px, #222 14px 28px); }
-  .photo { background-size: cover; background-position: center; }
+  .photo { width: 100%; height: 100%; object-fit: cover; }
   .ph { position: absolute; top: 12px; left: 14px; right: 56px; font-family: var(--font-mono); font-size: 11px; color: #6f6f6f; text-transform: uppercase; }
   .photo + .ph { visibility: hidden; }
   .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(0deg, rgba(11,11,11,.88), rgba(11,11,11,0)); }
