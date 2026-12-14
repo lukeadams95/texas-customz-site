@@ -341,119 +341,87 @@ import CtaBanner from '../components/sections/CtaBanner.astro';
       </div>
       <a class="hv-b78d72" href="/our-work/" style="font-family:var(--font-ui);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:#fff;display:flex;gap:8px">View all our work <span style="color:#bf212e">→</span></a>
     </div>
-    <div style="position:relative">
-    <div style="position:absolute;inset:0;z-index:2;background:rgba(11,11,11,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px">
-      <div style="font-family:var(--font-script);font-size:22px;line-height:1.4;color:#bf212e">New photos on the way</div>
-      <div style="font-family:var(--font-display);font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;color:#fff;text-transform:uppercase">Coming Soon</div>
-      <div style="width:64px;height:4px;background:#bf212e"></div>
-    </div>
     <div style="display:grid;grid-template-columns:repeat(var(--workCols),minmax(0,1fr));grid-auto-rows:260px;gap:12px">
-      
         <a class="tc-tile" href="/our-work/?category=casita-builds" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:var(--g-gc);grid-row:var(--g-gr);min-height:var(--g-mh)">
-          <div class="tc-timg" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#1a1a1a 0 14px,#222 14px 28px)"></div>
-          <span style="position:absolute;top:12px;left:14px;right:56px;font-family:var(--font-mono);font-size:11px;color:#6f6f6f;text-transform:uppercase">[ Photo — Alber's Casita, Boondocker Edition ]</span>
+          <img class="tc-timg" src="/uploads/20190730-174824.webp" alt="Alber's Casita: Boondocker Edition" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
           <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
           <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
-            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">Casita Builds</span>
-            <span style="display:block;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.25;color:#fff">Alber's Casita: Boondocker Edition</span>
+            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">Casita Builds</span><span style="display:block;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.25;color:#fff">Alber's Casita: Boondocker Edition</span>
           </div>
           <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
           <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
         </a>
-      
-        <a class="tc-tile" href="/our-work/?category=lifted-trucks" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:span 1;grid-row:span 1;min-height:0">
-          <div class="tc-timg" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#1a1a1a 0 14px,#222 14px 28px)"></div>
-          <span style="position:absolute;top:12px;left:14px;right:56px;font-family:var(--font-mono);font-size:11px;color:#6f6f6f;text-transform:uppercase">[ Photo — lifted truck ]</span>
-          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
-          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
-          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
-            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">Lifted Trucks</span>
-            <span style="display:none;font-family:var(--font-body);font-weight:700;font-size:15px;line-height:1.25;color:#fff"></span>
-          </div>
-          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
-          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
-        </a>
-      
-        <a class="tc-tile" href="/our-work/?category=suspension" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:span 1;grid-row:span 1;min-height:0">
-          <div class="tc-timg" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#1a1a1a 0 14px,#222 14px 28px)"></div>
-          <span style="position:absolute;top:12px;left:14px;right:56px;font-family:var(--font-mono);font-size:11px;color:#6f6f6f;text-transform:uppercase">[ Photo — torque tube design ]</span>
-          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
-          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
-          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
-            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">Suspension</span>
-            <span style="display:block;font-family:var(--font-body);font-weight:700;font-size:15px;line-height:1.25;color:#fff">Torque Tube Design</span>
-          </div>
-          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
-          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
-        </a>
-      
-        <a class="tc-tile" href="/our-work/?category=rv-roofs" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:var(--g-gc);grid-row:span 1;min-height:0">
-          <div class="tc-timg" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#1a1a1a 0 14px,#222 14px 28px)"></div>
-          <span style="position:absolute;top:12px;left:14px;right:56px;font-family:var(--font-mono);font-size:11px;color:#6f6f6f;text-transform:uppercase">[ Photo — RV roof work ]</span>
-          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
-          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
-          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
-            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">RV Roofs</span>
-            <span style="display:none;font-family:var(--font-body);font-weight:700;font-size:15px;line-height:1.25;color:#fff"></span>
-          </div>
-          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
-          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
-        </a>
-      
-        <a class="tc-tile" href="/our-work/?category=custom-fabrication" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:span 1;grid-row:span 1;min-height:0">
-          <div class="tc-timg" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#1a1a1a 0 14px,#222 14px 28px)"></div>
-          <span style="position:absolute;top:12px;left:14px;right:56px;font-family:var(--font-mono);font-size:11px;color:#6f6f6f;text-transform:uppercase">[ Photo — Casita propane / generator storage cabinet ]</span>
-          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
-          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
-          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
-            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">Custom Fabrication</span>
-            <span style="display:block;font-family:var(--font-body);font-weight:700;font-size:15px;line-height:1.25;color:#fff">Propane &amp; Generator Storage Cabinet</span>
-          </div>
-          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
-          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
-        </a>
-      
-        <a class="tc-tile" href="/our-work/?category=trailers" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:span 1;grid-row:span 1;min-height:0">
-          <div class="tc-timg" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#1a1a1a 0 14px,#222 14px 28px)"></div>
-          <span style="position:absolute;top:12px;left:14px;right:56px;font-family:var(--font-mono);font-size:11px;color:#6f6f6f;text-transform:uppercase">[ Photo — utility trailer build ]</span>
-          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
-          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
-          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
-            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">Trailers</span>
-            <span style="display:block;font-family:var(--font-body);font-weight:700;font-size:15px;line-height:1.25;color:#fff">Hillman's Utility Trailer Build</span>
-          </div>
-          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
-          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
-        </a>
-      
-        <a class="tc-tile" href="/our-work/?category=rv-paint-body" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:span 1;grid-row:span 1;min-height:0">
-          <div class="tc-timg" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#1a1a1a 0 14px,#222 14px 28px)"></div>
-          <span style="position:absolute;top:12px;left:14px;right:56px;font-family:var(--font-mono);font-size:11px;color:#6f6f6f;text-transform:uppercase">[ Photo — RV paint and body ]</span>
-          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
-          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
-          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
-            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">RV Paint &amp; Body</span>
-            <span style="display:none;font-family:var(--font-body);font-weight:700;font-size:15px;line-height:1.25;color:#fff"></span>
-          </div>
-          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
-          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
-        </a>
-      
         <a class="tc-tile" href="/our-work/?category=bumpers-lighting" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:span 1;grid-row:span 1;min-height:0">
-          <div class="tc-timg" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#1a1a1a 0 14px,#222 14px 28px)"></div>
-          <span style="position:absolute;top:12px;left:14px;right:56px;font-family:var(--font-mono);font-size:11px;color:#6f6f6f;text-transform:uppercase">[ Photo — bumper and lighting install ]</span>
+          <img class="tc-timg" src="/uploads/work-f350-bumper-lighting.webp" alt="Ford F-350 dually with a custom front bumper, grille guard and LED lighting" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
           <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
           <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
             <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">Bumpers &amp; Lighting</span>
-            <span style="display:none;font-family:var(--font-body);font-weight:700;font-size:15px;line-height:1.25;color:#fff"></span>
           </div>
           <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
           <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
         </a>
-      
-    </div>
+        <a class="tc-tile" href="/our-work/?category=lifted-trucks" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:span 1;grid-row:span 1;min-height:0">
+          <img class="tc-timg" src="/uploads/two-ways-trucks-suvs.webp" alt="Lifted black Jeep Wrangler outside the Texas Customz shop" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
+          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
+          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">Lifted Trucks</span>
+          </div>
+          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
+          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
+        </a>
+        <a class="tc-tile" href="/our-work/?category=trailers" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:var(--g-gc);grid-row:span 1;min-height:0">
+          <img class="tc-timg" src="/uploads/work-airstream-tow.webp" alt="Ford F-150 towing a vintage Airstream motorhome" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
+          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
+          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">Towing</span>
+          </div>
+          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
+          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
+        </a>
+        <a class="tc-tile" href="/our-work/?category=rv-paint-body" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:span 1;grid-row:span 1;min-height:0">
+          <img class="tc-timg" src="/uploads/work-rv-front-cap-paint.webp" alt="Technician prepping a primed motorhome front cap for paint" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
+          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
+          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">RV Paint &amp; Body</span>
+          </div>
+          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
+          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
+        </a>
+        <a class="tc-tile" href="/our-work/?category=custom-fabrication" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:span 1;grid-row:span 1;min-height:0">
+          <img class="tc-timg" src="/uploads/work-chevy-custom-paint.webp" alt="Classic Chevy square-body truck in two-tone white and green paint" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
+          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
+          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">Custom Paint</span>
+          </div>
+          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
+          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
+        </a>
+        <a class="tc-tile" href="/our-work/?category=trailers" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:span 1;grid-row:span 1;min-height:0">
+          <img class="tc-timg" src="/uploads/work-trailer-jack.webp" alt="New tongue jack installed on a trailer" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
+          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
+          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">Trailers</span>
+          </div>
+          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
+          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
+        </a>
+        <a class="tc-tile" href="/our-work/?category=rv-roofs" style="position:relative;display:block;overflow:hidden;background:#1a1a1a;grid-column:span 1;grid-row:span 1;min-height:0">
+          <img class="tc-timg" src="/uploads/featured-rv-roof.webp" alt="Technician spraying a new seamless roof onto an RV" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0))"></div>
+          <div class="tc-tdark" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0"></div>
+          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <span style="background:#bf212e;color:#fff;font-family:var(--font-ui);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px">RV Roofs</span>
+          </div>
+          <div class="tc-tbd" style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px #bf212e;opacity:0;pointer-events:none"></div>
+          <span class="tc-tarr" style="position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;opacity:0">→</span>
+        </a>
     </div>
     <div style="margin-top:48px;display:flex;justify-content:center"><a class="hv-c8a7a5" href="/our-work/" style="border:2px solid #fff;background:transparent;color:#fff;font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.06em;font-weight:800;font-size:17px;padding:16px 32px">See More of Our Work</a></div>
     <div style="margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px"><a class="hv-9e1c9d" href="/request-a-quote/#quote-form" style="font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.06em;font-weight:800;font-size:16px;padding:16px 28px;text-align:center;background:#bf212e;color:#fff;border:2px solid #bf212e">Get My Quote</a><a class="hv-c8a7a5" href="tel:+19797780626" style="font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.06em;font-weight:800;font-size:16px;padding:16px 28px;text-align:center;border:2px solid #fff;background:transparent;color:#fff">Call (979) 778-0626</a></div>
