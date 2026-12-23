@@ -116,7 +116,13 @@ const SERVICE_PARAM: Record<string, string> = {
   'rv-paint-body': 'RV & Motorhome Paint and Body', 'trailer-repairs': 'Trailer Repairs', 'suspension-steering': 'Suspension & Steering Repair',
   'regearing-driveshafts': 'Re-Gearing & Driveshafts', alignments: 'Alignments', 'wheels-tires': 'Wheels & Tires', 'bumpers-lighting': 'Bumpers',
   'safety-sensors': 'Safety Sensor Compatibility', fabrication: 'Fabrication', 'flat-tow': 'Flat Tow Setups (Demco, Roadmaster, Blue Ox)',
-  'rv-fiberglass': 'RV & Motorhome Fiberglass Repair',
+  'rv-fiberglass': 'RV & Motorhome Fiberglass Repair', casita: 'Casita & Off-Road Camper Builds',
+};
+// Casita page buttons: ?build= starts the Project Details box with the chosen build.
+const BUILD_PARAM: Record<string, string> = {
+  'stock-upgrade': 'Stock Upgrade (Tier 1)', 'roamer-axle': 'The Roamer: Full Chassis + 5,200 lb Axle',
+  'roamer-timbren': 'The Roamer: Full Chassis + Timbren Axle-Less', 'roamer-air': 'The Roamer: Full Chassis + Air Ride',
+  solar: 'Off-Grid Solar',
 };
 const vehicleSelect = $<HTMLSelectElement>('[data-vehicle-select]');
 const serviceSelect = $<HTMLSelectElement>('[data-service-select]');
@@ -134,6 +140,9 @@ if (serviceSelect) {
   const s = SERVICE_PARAM[params.get('service') ?? ''];
   if (s) serviceSelect.value = s;
 }
+const details = $<HTMLTextAreaElement>('[data-quote-form] textarea[name="details"]');
+const build = BUILD_PARAM[params.get('build') ?? ''];
+if (details && build && !details.value) details.value = `Build I'm interested in: ${build}\n`;
 const fileInput = $<HTMLInputElement>('[data-file-input]');
 const fileCount = $('[data-file-count]');
 fileInput?.addEventListener('change', () => {

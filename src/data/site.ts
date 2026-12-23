@@ -35,6 +35,7 @@ export const TRUCK_SERVICES: NavLink[] = [
 ];
 
 export const RV_SERVICES: NavLink[] = [
+  { label: 'Casita & Off-Road Camper Builds', href: '/services/casita-off-road-campers/' },
   { label: 'RV Roof Replacement & Spray-On Roofs', href: '/services/rv-roof-replacement/' },
   { label: 'RV & Motorhome Paint and Body', href: '/services/rv-paint-and-body/' },
   { label: 'RV & Motorhome Fiberglass Repair', href: '/services/rv-fiberglass-repair/' },

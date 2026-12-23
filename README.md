@@ -1,6 +1,6 @@
 # Texas Customs and Accessories website
 
-A static [Astro](https://astro.build) build of the Texas Customs homepage design exported from Claude Design. It has 23 pages, a shared header and footer, and a small amount of vanilla JS.
+A static [Astro](https://astro.build) build of the Texas Customs homepage design exported from Claude Design. It has 24 pages, a shared header and footer, and a small amount of vanilla JS.
 
 ## Commands
 
@@ -19,6 +19,7 @@ Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). Set the h
 src/
   data/site.ts          Phone, address, hours, socials, nav + service lists (edit once, used everywhere)
   data/work.ts          Our Work projects + categories
+  data/casita.ts        Casita & off-road camper builds: prices, options and FAQs
   data/faq-schema.json  FAQPage structured data (FAQ page only)
   layouts/Base.astro    <head>, SEO meta, LocalBusiness schema, header/footer wrapper
   components/
@@ -40,7 +41,7 @@ The page markup keeps the prototype's inline styles, so the site matches the des
 
 ### URLs and query params
 
-- `/request-a-quote/?vehicle=RV&service=rv-roof#quote-form` pre-selects the form. The homepage hero dropdown and every service page's quote buttons use this.
+- `/request-a-quote/?vehicle=RV&service=rv-roof#quote-form` pre-selects the form. The homepage hero dropdown and every service page's quote buttons use this. Casita builds also pass `&build=roamer-air` to name the build in Project Details.
 - `/our-work/?category=trailers` pre-selects a gallery filter.
 
 ## Forms

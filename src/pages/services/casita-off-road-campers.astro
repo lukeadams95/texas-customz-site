@@ -1,0 +1,313 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServiceHero from '../../components/sections/ServiceHero.astro';
+import CtaBanner from '../../components/sections/CtaBanner.astro';
+import {
+  STOCK_UPGRADE, ROAMER_BUILDS, ROAMER_ALL, PARTS, ACCESSORIES, MORE_OPTIONS, CASITA_FAQS, casitaQuote,
+} from '../../data/casita';
+
+const jumps = [
+  { href: '#builds', label: 'Builds & prices' },
+  { href: '#parts', label: 'Wheels, tires & shocks' },
+  { href: '#accessories', label: 'Accessories' },
+  { href: '#solar', label: 'Off-grid solar' },
+  { href: '#faqs', label: 'FAQs' },
+];
+const solar = [
+  { image: '/uploads/work/20230530-203728.webp', alt: 'Solar panels mounted on the roof of a Casita', title: 'Roof panels' },
+  { image: '/uploads/work/20230530-203825.webp', alt: 'Solar charge controller mounted inside a Casita', title: 'Charge controller', pos: 'center 25%' },
+  { image: '/uploads/work/20230530-203858.webp', alt: 'Lithium battery strapped down in a Casita compartment', title: 'Lithium battery' },
+];
+const trips = [
+  { image: '/uploads/work/fullsizer1-3.webp', alt: 'SUV towing a lifted Casita up a dirt road with mountains behind' },
+  { image: '/uploads/work/img-94581.webp', alt: 'Casita camped in the open desert at sunset' },
+  { image: '/uploads/work/20191201-151033.webp', alt: 'Jeep and Casita parked beside a lake' },
+  { image: '/uploads/work/img-93721.webp', alt: 'Biscuits in a cast iron skillet at a desert campsite', pos: 'center 95%' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: CASITA_FAQS.map((f) => ({
+    '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<Base title="Casita Off-Road Builds & Prices | Texas Customs and Accessories" description="Casita axle upgrades from $5,500 and full off-road chassis builds from $10,925. Timbren Axle-Less, air ride and off-grid solar, installed in Bryan, TX." active="rv">
+<ServiceHero
+  image="/uploads/work/img-86101.webp"
+  kicker="Get off the beaten path"
+  title="Casita & Off-Road Campers"
+  text="Stronger chassis, off-road suspension and solar. Builds and prices are below."
+  quoteHref={casitaQuote()}
+/>
+
+<nav class="jump" aria-label="On this page">
+  <div class="jump-in">
+    {jumps.map((j) => <a href={j.href}>{j.label}</a>)}
+  </div>
+</nav>
+
+<section class="sec light">
+  <div class="wrap intro">
+    <div>
+      <div class="kick">Found us on YouTube?</div>
+      <h2 class="h">It Starts With the Chassis</h2>
+      <p>The factory chassis under a Casita is light, and it flexes. That's fine for the highway. It isn't built for washboard roads, ruts and rocks.</p>
+      <p>So we build our own. Our full subchassis is much stronger than factory, and we pair it with suspension made for off-road use. You can leave the crowded campground and camp in the mountains or the desert, away from everybody else.</p>
+    </div>
+    <figure>
+      <img src="/uploads/20190425-171718-1.webp" alt="Underside of a custom steel Casita chassis with a torque tube down the center" loading="lazy">
+      <figcaption>One of our chassis from below, with a torque tube down the middle.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec dark" id="builds">
+  <div class="wrap">
+    <div class="head"><div class="kick">Builds &amp; prices</div><h2 class="h">Pick Your Build</h2></div>
+
+    <div class="tier">
+      <img src="/uploads/work/20230630-211054.webp" alt="Three Casitas parked outside the shop at dusk" loading="lazy">
+      <div class="tier-body">
+        <div class="tag">Tier 1</div>
+        <h3 class="disp">Stock Upgrade</h3>
+        <p>A better axle, wheels and tires on the chassis you already have. A good fit if you mostly stay on pavement and at regular campgrounds.</p>
+        <ul class="ticks">{STOCK_UPGRADE.features.map((f) => <li>{f}</li>)}</ul>
+        <div class="buy">
+          <div><span class="from">Starting at</span><span class="price">{STOCK_UPGRADE.price}</span></div>
+          <a class="btn hv-8fe276" href={casitaQuote('stock-upgrade')}>Quote this build →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="roamer">
+      <div class="roamer-top">
+        <div>
+          <div class="tag">Tier 2</div>
+          <h3 class="disp">The Roamer</h3>
+          <p>Get away from crowded campsites. The Roamer lets your Casita travel off-road to secluded camp spots in the mountains and desert. The chassis takes out the flex of the factory frame, and the suspension softens the blow of rough ground.</p>
+        </div>
+        <div>
+          <div class="sub">Every Roamer gets</div>
+          <ul class="ticks">{ROAMER_ALL.map((f) => <li>{f}</li>)}</ul>
+        </div>
+      </div>
+      <div class="opts">
+        {ROAMER_BUILDS.map((b) => (
+          <div class="opt">
+            <h4>{b.name}</h4>
+            <div class="price">{b.price}</div>
+            <p>{b.text}</p>
+            <p class="note">{b.note}</p>
+            <a class="btn hv-8fe276" href={casitaQuote(b.key)}>Quote this build →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+    <p class="fine">Prices are for Casitas. Your final price depends on your camper and the options you choose, and we confirm it in your quote.</p>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap vid">
+    <video controls playsinline preload="none" poster="/uploads/video/casita-off-pavement-poster.webp" width="1280" height="720" aria-label="Truck towing a Casita across an open field">
+      <source src="/uploads/video/casita-off-pavement.mp4" type="video/mp4">
+    </video>
+    <div>
+      <div class="kick">See it move</div>
+      <h2 class="h">Off the Pavement</h2>
+      <p>A Casita crossing an open field, away from the campground. This is what the stronger chassis and suspension are for.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="parts">
+  <div class="wrap">
+    <div class="head"><div class="kick">Price list</div><h2 class="h">Wheels, Tires &amp; Shocks</h2></div>
+    <div class="lists">
+      {PARTS.map((p) => (
+        <div class="list">
+          <h3 class="disp">{p.title}</h3>
+          <p class="list-note">{p.note}</p>
+          <dl>{p.rows.map((r) => <div><dt>{r.name}{r.detail && <small>{r.detail}</small>}</dt><dd>{r.price}</dd></div>)}</dl>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="accessories">
+  <div class="wrap">
+    <div class="head"><div class="kick">Make it yours</div><h2 class="h">Accessories</h2></div>
+    <div class="accs">
+      {ACCESSORIES.map((a) => (
+        <div class="acc">
+          <img src={a.image} alt={a.alt} loading="lazy" style={a.pos ? `object-position:${a.pos}` : undefined}>
+          <div class="acc-body">
+            <h3>{a.title}</h3>
+            {a.needsChassis && <div class="needs">Needs the full chassis</div>}
+            <p>{a.text}{a.colorLink && <> See colors at <a href="https://www.prismaticpowders.com/" target="_blank" rel="noopener">Prismatic Powders</a>.</>}</p>
+            <dl>{a.rows.map((r) => <div><dt>{r.name}</dt><dd>{r.price}</dd></div>)}</dl>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="more">
+      <h3>Also available, priced per build</h3>
+      <ul>{MORE_OPTIONS.map((o) => <li>{o}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="solar">
+  <div class="wrap">
+    <div class="head"><div class="kick">Stay out longer</div><h2 class="h">Off-Grid Solar</h2>
+      <p class="lead">We install solar packages on Casitas and other off-road campers, so you can camp without hookups. Every system is quoted to fit. Tell us what you want to run and how long you like to stay out.</p></div>
+    <div class="solar">{solar.map((s) => <figure><img src={s.image} alt={s.alt} loading="lazy" style={s.pos ? `object-position:${s.pos}` : undefined}><figcaption>{s.title}</figcaption></figure>)}</div>
+    <div class="center"><a class="btn hv-8fe276" href={casitaQuote('solar')}>Get a solar quote →</a></div>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    <div class="head"><div class="kick">Where they end up</div><h2 class="h">Out There</h2></div>
+    <div class="trips">{trips.map((t) => <img src={t.image} alt={t.alt} loading="lazy" style={t.pos ? `object-position:${t.pos}` : undefined}>)}</div>
+    <div class="center"><a class="btn line hv-d88d57" href="/our-work/?category=casita-builds">See more Casita builds →</a></div>
+  </div>
+</section>
+
+<section class="sec white" id="faqs">
+  <div class="faq">
+    <div class="head"><div class="kick">Before you call</div><h2 class="h">Casita Build FAQs</h2></div>
+    <div class="faq-list">
+      {CASITA_FAQS.map((f, i) => (
+        <div class="faq-item">
+          <button type="button" data-faq-toggle><span>{f.q}</span><span class="faq-icon">{i === 0 ? '–' : '+'}</span></button>
+          <div class="faq-a" style={`display:${i === 0 ? 'block' : 'none'}`}>{f.a}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CtaBanner
+  image="/uploads/work/img-94681.webp"
+  kicker="Ready to roam?"
+  title="Tell Us About Your Camper"
+  text="Send your camper's year and model, the build you want and a few photos. We'll get back to you with a quote."
+  quoteHref={casitaQuote()}
+/>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Base>
+
+<style>
+  section[id] { scroll-margin-top: 112px; }
+  .sec { padding: var(--pgPad) var(--sidePad); font-family: var(--font-body); }
+  .light { background: #f2f0ec; }
+  .white { background: #fff; }
+  .dark { background: #0b0b0b; color: #fff; }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  .head { margin-bottom: 48px; text-align: center; }
+  .kick { font-family: var(--font-script); font-size: 22px; line-height: 1.4; color: var(--red); margin-bottom: 8px; }
+  .h { font-family: var(--font-script); font-weight: 400; font-size: var(--stepsTitle); line-height: 1.3; margin: 0; }
+  .lead { font-size: 18px; line-height: 1.6; color: #cfcfcf; max-width: 720px; margin: 20px auto 0; }
+  .disp { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: 1.1; margin: 0; }
+  .center { display: flex; justify-content: center; margin-top: 40px; }
+  dl { margin: 0; }
+  dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid #e2e2e2; }
+  dt { font-size: 16px; line-height: 1.4; color: #141414; }
+  dt small { display: block; font-size: 14px; color: #5f5f5f; }
+  dd { margin: 0; font-family: var(--font-ui); font-weight: 800; font-size: 17px; white-space: nowrap; color: #0b0b0b; }
+
+  .btn {
+    display: inline-block; text-align: center; background: var(--red); border: 2px solid var(--red); color: #fff; padding: 14px 22px;
+    font-family: var(--font-ui); font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .06em;
+  }
+  .btn.line { background: transparent; border-color: #0b0b0b; color: #0b0b0b; }
+
+  .jump { background: #1a1a1a; }
+  .jump-in { max-width: 1384px; margin: 0 auto; padding: 6px var(--sidePad); display: flex; flex-wrap: wrap; column-gap: 28px; }
+  .jump a { color: #fff; font-family: var(--font-ui); font-weight: 700; font-size: 15px; padding: 11px 0; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 5px; }
+  .jump a:hover { color: #ff4a58; }
+
+  .intro, .vid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+  .intro p, .vid p { font-size: 18px; line-height: 1.7; color: #3a3a3a; margin: 20px 0 0; max-width: 62ch; }
+  figure { margin: 0; }
+  .intro img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .intro figcaption { font-size: 15px; color: #5a5a5a; margin-top: 10px; }
+  .vid video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #000; }
+
+  .tag { font-family: var(--font-ui); font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; background: var(--red); color: #fff; padding: 6px 12px; display: inline-block; margin-bottom: 14px; }
+  .tier, .roamer { background: #151515; border: 1px solid #2a2a2a; }
+  .tier { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 24px; }
+  .tier > img { width: 100%; height: 100%; max-height: 300px; object-fit: cover; object-position: center 60%; display: block; }
+  .tier-body, .roamer-top { padding: var(--cardPad); }
+  .tier .disp, .roamer .disp { font-size: clamp(30px, 4vw, 44px); }
+  .tier p, .roamer-top p { font-size: 17px; line-height: 1.6; color: #cfcfcf; margin: 14px 0 0; max-width: 62ch; }
+  .ticks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; font-size: 17px; line-height: 1.45; }
+  .ticks li { padding-left: 28px; position: relative; }
+  .ticks li::before { content: ''; position: absolute; left: 3px; top: 3px; width: 7px; height: 13px; border: solid var(--red); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  .price { font-family: var(--font-display); font-size: 38px; line-height: 1.1; color: #fff; }
+  .from { display: block; font-family: var(--font-ui); font-weight: 700; font-size: 15px; color: #cfcfcf; margin-bottom: 4px; }
+  .buy { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-end; margin-top: 28px; }
+  .roamer { border-top: 4px solid var(--red); }
+  .roamer-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .sub { font-family: var(--font-ui); font-weight: 800; font-size: 17px; }
+  .sub + .ticks { margin-top: 14px; }
+  .opts { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid #2a2a2a; }
+  .opt { padding: var(--cardPad); display: flex; flex-direction: column; align-items: flex-start; border-top: 1px solid #2a2a2a; }
+  .opt:first-child { border-top: 0; }
+  .opt h4 { font-family: var(--font-ui); font-weight: 800; font-size: 20px; line-height: 1.3; margin: 0 0 12px; }
+  .opt p { font-size: 16px; line-height: 1.6; color: #cfcfcf; margin: 14px 0 0; }
+  .opt .note { color: #fff; font-weight: 700; margin-bottom: 24px; }
+  .opt .btn { margin-top: auto; }
+  .fine { font-size: 16px; line-height: 1.6; color: #bdbdbd; margin: 24px 0 0; }
+
+  .lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .list .disp { font-size: 28px; }
+  .list-note { font-size: 16px; line-height: 1.5; color: #4a4a4a; margin: 10px 0 18px; }
+
+  .accs { display: grid; grid-template-columns: var(--g3); gap: 24px; }
+  .acc { background: #fff; display: flex; flex-direction: column; }
+  .acc > img { width: 100%; height: 240px; object-fit: cover; display: block; }
+  .acc-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .acc h3 { font-family: var(--font-ui); font-weight: 800; font-size: 20px; line-height: 1.25; margin: 0; color: #0b0b0b; }
+  .needs { font-weight: 700; font-size: 15px; color: var(--red-dark); margin-top: 6px; }
+  .acc p { font-size: 16px; line-height: 1.55; color: #3a3a3a; margin: 10px 0 18px; }
+  .acc p a { text-decoration: underline; }
+  .acc dl { margin-top: auto; }
+  .more { margin-top: 48px; }
+  .more h3 { font-family: var(--font-ui); font-weight: 800; font-size: 20px; margin: 0 0 16px; }
+  .more ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: var(--g3); gap: 0 24px; }
+  .more li { font-size: 17px; padding: 12px 0; border-top: 1px solid #d3cfc7; }
+
+  .solar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .solar img { width: 100%; height: 300px; object-fit: cover; display: block; }
+  .solar figcaption { font-family: var(--font-ui); font-weight: 800; font-size: 18px; margin-top: 12px; }
+  .trips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .trips img { width: 100%; height: clamp(170px, 26vw, 360px); object-fit: cover; object-position: center 65%; display: block; }
+
+  .faq { max-width: 860px; margin: 0 auto; }
+  .faq-list { border-top: 1px solid #e2e2e2; }
+  .faq-item { border-bottom: 1px solid #e2e2e2; }
+  .faq button {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; background: transparent;
+    border: 0; cursor: pointer; padding: 22px 0; font-family: var(--font-ui); font-weight: 800; font-size: 17px; color: #0b0b0b;
+  }
+  .faq-icon { color: var(--red); font-size: 26px; line-height: 1; flex: none; }
+  .faq-a { padding: 0 0 24px; font-size: 17px; line-height: 1.7; color: #3a3a3a; }
+
+  @media (min-width: 760px) {
+    .solar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) {
+    .intro { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; }
+    .vid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 56px; }
+    .tier { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
+    .tier > img { max-height: none; min-height: 100%; height: 0; }
+    .roamer-top { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; }
+    .opts, .lists { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .opt, .opt:first-child { border-top: 0; }
+    .opt + .opt { border-left: 1px solid #2a2a2a; }
+  }
+</style>
