@@ -6,7 +6,7 @@ import { SITE, QUOTE_HREF, TRUCK_SERVICES, RV_SERVICES, NAV_LINKS } from '../dat
 import SocialIcon from './SocialIcon.astro';
 
 interface Props {
-  /** Which top-level nav item is active: home | truck | rv | work | about | reviews | faq | contact | '' */
+  /** Which top-level nav item is active: home | truck | rv | casitas | work | about | reviews | faq | contact | '' */
   active: string;
 }
 const { active } = Astro.props;
@@ -153,7 +153,7 @@ const groups = [
   /* Tier 3 */
   .tier3 { display: var(--deskDisplay); position: sticky; top: 0; z-index: 50; background: #0b0b0b; border-top: 1px solid #222; height: 60px; }
   .nav-wrap { position: relative; align-items: stretch; height: 60px; }
-  .nav-links { display: flex; align-items: center; gap: clamp(14px, calc((100vw - 1024px) * 0.06 + 14px), 28px); min-width: 0; }
+  .nav-links { display: flex; align-items: center; gap: 17px; min-width: 0; }
   .nav-logo { display: flex; align-items: center; margin-right: 4px; }
   .dd { display: flex; }
   .nav-item {
@@ -172,6 +172,12 @@ const groups = [
   }
   .nav-quote:hover { background: #a8141c; color: #fff; }
   .nav-quote-icon { font-size: 20px; }
+  /* Small laptops: drop the repeat logo and quote icon so every menu item fits beside the quote button */
+  @media (max-width: 1365px) {
+    .nav-logo, .nav-quote-icon { display: none; }
+    .nav-links { gap: clamp(10px, calc((100vw - 1024px) * 0.05 + 10px), 22px); }
+    .nav-item { letter-spacing: .04em; }
+  }
 
   .dd-panel {
     display: grid; position: absolute; top: 100%; left: 0; right: 0; background: #0b0b0b; border-top: 3px solid var(--red-header);

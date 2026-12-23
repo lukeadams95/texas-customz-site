@@ -46,6 +46,7 @@ export const RV_SERVICES: NavLink[] = [
 
 /** Top-level nav items after the two service dropdowns. `key` matches a page's `active` prop. */
 export const NAV_LINKS: (NavLink & { key: string })[] = [
+  { key: 'casitas', label: 'Casitas', href: '/services/casita-off-road-campers/' },
   { key: 'work', label: 'Our Work', href: '/our-work/' },
   { key: 'about', label: 'About Us', href: '/about/' },
   { key: 'reviews', label: 'Reviews', href: '/reviews/' },
