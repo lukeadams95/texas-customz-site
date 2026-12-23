@@ -2,7 +2,8 @@
 // Three-tier desktop header (utility bar, logo + phone, sticky nav with mega-menus)
 // and the mobile header (sticky bar, red quote bar, full-screen menu).
 // The desktop tiers show at >= 1024px, the mobile header below that.
-import { SITE, QUOTE_HREF, TRUCK_SERVICES, RV_SERVICES, NAV_LINKS } from '../data/site';
+import { SITE, QUOTE_HREF, TRUCK_SERVICES, RV_SERVICES, ABOUT_LINKS } from '../data/site';
+import type { NavLink } from '../data/site';
 import SocialIcon from './SocialIcon.astro';
 
 interface Props {
@@ -15,10 +16,19 @@ const isHome = active === 'home';
 const homeHref = '/';
 const isCurrent = (href: string) => href === path;
 
-const groups = [
+type NavItem = { key: string; label: string; href?: string; links?: NavLink[]; image?: string; alt?: string };
+// Top-level menu, in order. Items with `links` are dropdowns, items with `href` are plain links.
+const items: NavItem[] = [
   { key: 'truck', label: 'Trucks & SUVs', links: TRUCK_SERVICES, image: '/uploads/work/20210616-181843.webp', alt: 'Lifted black Ford F-350 dually at the shop' },
   { key: 'rv', label: 'RVs & Trailers', links: RV_SERVICES, image: '/uploads/work/20250115-160059.webp', alt: 'Tiffin Allegro motorhome after paint and body work' },
+  { key: 'casitas', label: 'Casitas', href: '/services/casita-off-road-campers/' },
+  { key: 'about', label: 'About Us', links: ABOUT_LINKS, image: '/uploads/work/20230630-211054.webp', alt: 'Three Casitas parked outside the shop at dusk' },
+  { key: 'faq', label: 'FAQ', href: '/faq/' },
+  { key: 'contact', label: 'Contact', href: '/contact/' },
 ];
+const groups = items.flatMap((i) => (i.links ? [{ ...i, links: i.links }] : []));
+// Our Work and Reviews live in the About Us dropdown, so they highlight it.
+const activeKey = active === 'work' || active === 'reviews' ? 'about' : active;
 ---
 
 <!-- Tier 1: utility bar -->
@@ -55,15 +65,14 @@ const groups = [
     <div class="nav-links">
       <div class="nav-logo"><img src={SITE.logo} alt="Texas Customz" width="82" height="40" style="height:40px" /></div>
       <a href={homeHref} class:list={['nav-item', 'nav-home', { active: isHome }]} aria-current={isHome ? 'page' : undefined}>Home</a>
-      {groups.map((g) => (
+      {items.map((g) => g.links ? (
         <div class="dd" data-dd={g.key}>
-          <button type="button" class:list={['nav-item', { active: active === g.key }]} aria-haspopup="true" aria-expanded="false" aria-controls={`dd-${g.key}`} data-dd-toggle>
+          <button type="button" class:list={['nav-item', { active: activeKey === g.key }]} aria-haspopup="true" aria-expanded="false" aria-controls={`dd-${g.key}`} data-dd-toggle>
             {g.label} <span class="caret">▾</span>
           </button>
         </div>
-      ))}
-      {NAV_LINKS.map((l) => (
-        <a href={l.href} class:list={['nav-item', { active: active === l.key }]} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a>
+      ) : (
+        <a href={g.href} class:list={['nav-item', { active: activeKey === g.key }]} aria-current={activeKey === g.key ? 'page' : undefined}>{g.label}</a>
       ))}
     </div>
     <a href={QUOTE_HREF} class="nav-quote"><span class="nav-quote-icon">▤</span>Request a Quote<span>→</span></a>
@@ -71,7 +80,7 @@ const groups = [
     {groups.map((g) => (
       <div class="dd-panel" id={`dd-${g.key}`} data-dd-panel={g.key} hidden>
         <div>
-          <div class="dd-grid">
+          <div class:list={['dd-grid', { 'dd-row': g.links.length <= 3 }]}>
             {g.links.map((l) => (
               <a href={l.href} class:list={['dd-link', { current: isCurrent(l.href) }]}>{l.label}</a>
             ))}
@@ -105,7 +114,7 @@ const groups = [
     <button aria-label="Close menu" class="mm-close" data-menu-close>✕</button>
   </div>
   <a href={homeHref} class="mm-item" data-menu-close>Home</a>
-  {groups.map((g) => (
+  {items.map((g) => g.links ? (
     <>
       <button class="mm-item mm-acc" aria-expanded="false" aria-controls={`acc-${g.key}`} data-acc-toggle>
         {g.label} <span class="mm-acc-icon">+</span>
@@ -116,9 +125,8 @@ const groups = [
         ))}
       </div>
     </>
-  ))}
-  {NAV_LINKS.map((l) => (
-    <a href={l.href} class="mm-item" data-menu-close>{l.label}</a>
+  ) : (
+    <a href={g.href} class="mm-item" data-menu-close>{g.label}</a>
   ))}
   <div class="mm-ctas">
     <a href={SITE.phoneHref} class="mm-call">Call {SITE.phone}</a>
@@ -153,7 +161,7 @@ const groups = [
   /* Tier 3 */
   .tier3 { display: var(--deskDisplay); position: sticky; top: 0; z-index: 50; background: #0b0b0b; border-top: 1px solid #222; height: 60px; }
   .nav-wrap { position: relative; align-items: stretch; height: 60px; }
-  .nav-links { display: flex; align-items: center; gap: 17px; min-width: 0; }
+  .nav-links { display: flex; align-items: center; gap: clamp(14px, calc((100vw - 1024px) * 0.06 + 14px), 28px); min-width: 0; }
   .nav-logo { display: flex; align-items: center; margin-right: 4px; }
   .dd { display: flex; }
   .nav-item {
@@ -172,18 +180,15 @@ const groups = [
   }
   .nav-quote:hover { background: #a8141c; color: #fff; }
   .nav-quote-icon { font-size: 20px; }
-  /* Small laptops: drop the repeat logo and quote icon so every menu item fits beside the quote button */
-  @media (max-width: 1365px) {
-    .nav-logo, .nav-quote-icon { display: none; }
-    .nav-links { gap: clamp(10px, calc((100vw - 1024px) * 0.05 + 10px), 22px); }
-    .nav-item { letter-spacing: .04em; }
-  }
+  /* Smallest desktop width: drop the quote icon so the menu fits beside the button */
+  @media (max-width: 1099px) { .nav-quote-icon { display: none; } }
 
   .dd-panel {
     display: grid; position: absolute; top: 100%; left: 0; right: 0; background: #0b0b0b; border-top: 3px solid var(--red-header);
     padding: 28px 32px; grid-template-columns: 1fr 300px; gap: 36px; box-shadow: 0 24px 48px rgba(0,0,0,.6);
   }
   .dd-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .dd-row { grid-template-columns: repeat(3, 1fr); }
   .dd-link { display: block; color: #fff; padding: 11px 0; font-size: 16px; font-weight: 500; border-bottom: 1px solid #222; }
   .dd-link:hover, .dd-link.current { color: var(--red-header); }
   .dd-tile {

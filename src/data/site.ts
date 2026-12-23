@@ -44,14 +44,11 @@ export const RV_SERVICES: NavLink[] = [
   { label: 'Flat Tow Setups (Demco, Roadmaster, Blue Ox)', href: '/services/flat-tow-setups/' },
 ];
 
-/** Top-level nav items after the two service dropdowns. `key` matches a page's `active` prop. */
-export const NAV_LINKS: (NavLink & { key: string })[] = [
-  { key: 'casitas', label: 'Casitas', href: '/services/casita-off-road-campers/' },
-  { key: 'work', label: 'Our Work', href: '/our-work/' },
-  { key: 'about', label: 'About Us', href: '/about/' },
-  { key: 'reviews', label: 'Reviews', href: '/reviews/' },
-  { key: 'faq', label: 'FAQ', href: '/faq/' },
-  { key: 'contact', label: 'Contact', href: '/contact/' },
+/** Links in the "About Us" dropdown */
+export const ABOUT_LINKS: NavLink[] = [
+  { label: 'About Us', href: '/about/' },
+  { label: 'Our Work', href: '/our-work/' },
+  { label: 'Reviews', href: '/reviews/' },
 ];
 
 export const QUICK_LINKS: NavLink[] = [
