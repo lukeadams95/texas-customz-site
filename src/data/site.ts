@@ -31,7 +31,7 @@ export const TRUCK_SERVICES: NavLink[] = [
   { label: 'Wheels & Tires', href: '/trucks-suvs/#wheels-tires' },
   { label: 'Bumpers, Lighting & Accessories', href: '/trucks-suvs/#bumpers-lighting-accessories' },
   { label: 'Safety Sensor Compatibility', href: '/trucks-suvs/#safety-sensors' },
-  { label: 'Fabrication, Welding, Paint & Body', href: '/trucks-suvs/#fabrication-welding-paint-body' },
+  { label: 'Fabrication, Welding & Custom Paint', href: '/trucks-suvs/#fabrication-welding-paint-body' },
 ];
 
 export const RV_SERVICES: NavLink[] = [

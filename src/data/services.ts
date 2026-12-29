@@ -63,20 +63,20 @@ export const TRUCKS: Service[] = [
   {
     id: 'bumpers-lighting-accessories', title: 'Bumpers, Lighting & Accessories', short: 'Bumpers & lighting',
     text: 'From heavy-duty bumpers and lighting to color-matched parts, we help truck and SUV owners customize their vehicle.',
-    points: ['Heavy-duty bumpers', 'Lighting upgrades', 'Halogen to LED headlights and fog lights', 'Color-matched bumpers and mirrors', 'Color-matched door handles and emblems'],
+    points: ['Heavy-duty bumpers', 'Lighting upgrades', 'Halogen to LED headlights and fog lights', 'Koning Rock Lights: 8, 12 and 16-piece kits with a 2-year warranty', 'Color-matched bumpers and mirrors', 'Color-matched door handles and emblems'],
     compare: [{ title: 'Dealer for', text: 'Morimoto, Rigid Industries, Baja Designs and Rough Country.' }],
     image: '/uploads/work/20210910-115310.webp', alt: 'GMC Sierra with a new front bumper and LED lighting',
   },
   {
-    id: 'fabrication-welding-paint-body', title: 'Fabrication, Welding, Paint & Body', short: 'Fabrication & paint',
-    text: 'Our shop is very diversified, with many skill sets and tools. We do fabrication, welding, paint and body under one roof. We specialize in special requests, and we do oddball jobs.',
-    points: ['Custom fabrication', 'Welding for repairs and custom builds', 'Paint and body work', 'Color matching'],
+    id: 'fabrication-welding-paint-body', title: 'Fabrication, Welding & Custom Paint', short: 'Fabrication & paint',
+    text: 'Our shop is very diversified, with many skill sets and tools. We do fabrication and welding, plus color matching and paint for custom builds. We specialize in special requests, and we do oddball jobs.',
+    points: ['Custom fabrication', 'Welding for repairs and custom builds', 'Color matching', 'Paint for custom builds'],
     image: '/uploads/work/20210918-112911.webp', alt: 'Technician polishing a freshly painted purple hood', pos: 'center 60%',
   },
   {
     id: 'safety-sensors', title: 'Safety Sensor Compatibility', short: 'Safety sensors',
     text: "Today's trucks and SUVs are loaded with safety sensors. When you add accessories, we make sure these features are compatible and working properly.",
-    points: ['Parking aids', 'Blind spot monitoring', 'Adaptive cruise control'],
+    points: ['Parking aids', 'Blind spot monitoring', 'Adaptive cruise control', 'Front-facing cameras'],
     image: '/uploads/work/20211021-090357.webp', alt: 'Lifted Chevy Silverado HD with a new front bumper',
   },
 ];
@@ -140,8 +140,8 @@ export const TRUCK_FAQS: Faq[] = [
   { q: "What's the difference between a lift kit and a leveling kit?", a: 'A leveling kit raises the front of your truck so it sits level with the rear. A suspension lift kit raises the whole truck for more ground clearance and room for bigger tires.' },
   { q: 'Do I need to re-gear after a lift?', a: "It depends on how much bigger your tires are. Larger tires can make your truck feel sluggish, and re-gearing the differentials restores that performance. We'll let you know if your setup needs it." },
   { q: 'Do you do an alignment after the install?', a: 'Yes. We laser align your truck, then confirm it on a road test drive.' },
-  { q: 'Will a lift or new bumper affect my safety sensors?', a: 'It can, which is why we check them. We make sure your safety features are compatible with your new setup and working properly before your truck leaves the shop.' },
-  { q: 'Can you color match accessories to my vehicle?', a: 'Yes. We offer color-matched accessories such as bumpers, mirrors, door handles and emblems.' },
+  { q: 'Will a lift or new bumper affect my safety sensors?', a: 'It can, which is why we check them. We make sure your safety features are compatible with your new setup and working properly before your truck leaves the shop. Pairing the right bumper with your truck\'s safety features is key.' },
+  { q: 'Can you color match accessories to my vehicle?', a: 'Yes. We offer color-matching services for parts such as bumpers, mirrors, door handles and emblems.' },
   { q: 'Will you take on an unusual project?', a: 'Yes. We specialize in special requests, and we do oddball jobs.' },
   MOBILE_FAQ,
 ];
