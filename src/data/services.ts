@@ -134,8 +134,6 @@ export const RV_BRANDS: Brand[] = [
   { title: 'Hitch & towing', image: '/uploads/trailer-repairs-page-hitch-towing-brands-collage.jpg', alt: 'Hitch and towing brands' },
 ];
 
-const MOBILE_FAQ: Faq = { q: 'Do you come to me?', a: "No. All work is done at our shop at 3907 Elaine Drive in Bryan. We don't offer mobile repair at this time." };
-
 export const TRUCK_FAQS: Faq[] = [
   { q: "What's the difference between a lift kit and a leveling kit?", a: 'A leveling kit raises the front of your truck so it sits level with the rear. A suspension lift kit raises the whole truck for more ground clearance and room for bigger tires.' },
   { q: 'Do I need to re-gear after a lift?', a: "It depends on how much bigger your tires are. Larger tires can make your truck feel sluggish, and re-gearing the differentials restores that performance. We'll let you know if your setup needs it." },
@@ -143,7 +141,6 @@ export const TRUCK_FAQS: Faq[] = [
   { q: 'Will a lift or new bumper affect my safety sensors?', a: 'It can, which is why we check them. We make sure your safety features are compatible with your new setup and working properly before your truck leaves the shop. Pairing the right bumper with your truck\'s safety features is key.' },
   { q: 'Can you color match accessories to my vehicle?', a: 'Yes. We offer color-matching services for parts such as bumpers, mirrors, door handles and emblems.' },
   { q: 'Will you take on an unusual project?', a: 'Yes. We specialize in special requests, and we do oddball jobs.' },
-  MOBILE_FAQ,
 ];
 export const RV_FAQS: Faq[] = [
   { q: 'How do I know if my RV roof needs to be replaced?', a: "Signs include leaks, water stains on the ceiling, soft spots when you walk on the roof, and cracked or peeling roofing. Bring it in and we'll inspect it and tell you what it needs." },
@@ -152,5 +149,5 @@ export const RV_FAQS: Faq[] = [
   { q: 'Can you help with my insurance claim?', a: 'Yes. We help customers through the insurance claim process for RV damage from storms and collisions.' },
   { q: 'Do you repair and customize trailers?', a: 'Yes. We do trailer repairs, fabrication, welding, and paint and body in our Bryan shop.' },
   { q: 'What flat tow brands do you install?', a: 'Demco, Roadmaster and Blue Ox.' },
-  MOBILE_FAQ,
+  { q: 'Do you come to me?', a: "No. All work is done at our shop at 3907 Elaine Drive in Bryan. We don't offer mobile repair at this time." },
 ];
