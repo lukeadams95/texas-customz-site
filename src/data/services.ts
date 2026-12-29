@@ -53,7 +53,7 @@ export const TRUCKS: Service[] = [
     id: 'alignments', title: 'Alignments', short: 'Alignments',
     text: "We laser align your vehicle, then confirm it on a road test drive. Whether it's after a lift, a leveling kit, or steering work, we want your truck or SUV to drive right.",
     points: ['Laser aligned, confirmed on road test drive', 'Suspension inspections', 'After a lift or leveling kit', 'After steering work'],
-    image: '/uploads/work/20210622-154836.webp', alt: 'Chevy Silverado dually on the alignment rack',
+    image: '/uploads/differential-gears-shop-lift.webp', alt: 'Differential and pinion gear on a shop bench with a truck on the lift behind',
   },
   {
     id: 'wheels-tires', title: 'Wheels & Tires', short: 'Wheels & tires',
