@@ -46,7 +46,7 @@ The page markup keeps the prototype's inline styles, so the site matches the des
 
 ## Forms
 
-The Request a Quote and Contact forms validate, then show their thank-you state, but **they don't send anything yet**. To connect Resend, add a server endpoint and call it from `sendForm()` in `src/scripts/forms.ts`. The file has instructions. Keep the API key on the server.
+The Schedule a Phone Call (`/request-a-quote/`) and Contact forms validate, then show their thank-you state, but **they don't send anything yet**. To connect Resend, add a server endpoint and call it from `sendForm()` in `src/scripts/forms.ts`. The file has instructions. Keep the API key on the server.
 
 ## Content still to supply
 

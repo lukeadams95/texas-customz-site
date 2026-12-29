@@ -48,7 +48,7 @@ const columns = [
 <!-- Mobile sticky call bar (< 760px) -->
 <div class="call-bar">
   <a href={SITE.phoneHref} class="cb-call">Call {SITE.phone}</a>
-  <a href={QUOTE_HREF} class="cb-quote">Get a Quote</a>
+  <a href={QUOTE_HREF} class="cb-quote">Schedule a Call</a>
 </div>
 
 <style>
@@ -79,9 +79,9 @@ const columns = [
   .call-bar { display: var(--barDisplay); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #0e0e0e; border-top: 3px solid var(--red-header); }
   .cb-call, .cb-quote {
     color: #fff; text-align: center; font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
-    font-size: 17px; padding: 16px 8px;
+    font-size: clamp(13px, 4vw, 17px); padding: 16px 6px; white-space: nowrap;
   }
-  .cb-call { flex: 1.4; background: var(--red-header); }
+  .cb-call { flex: 1.2; background: var(--red-header); }
   .cb-quote { flex: 1; }
   .cb-call:hover, .cb-quote:hover { color: #fff; }
 </style>

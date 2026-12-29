@@ -75,7 +75,7 @@ const activeKey = active === 'work' || active === 'reviews' ? 'about' : active;
         <a href={g.href} class:list={['nav-item', { active: activeKey === g.key }]} aria-current={activeKey === g.key ? 'page' : undefined}>{g.label}</a>
       ))}
     </div>
-    <a href={QUOTE_HREF} class="nav-quote"><span class="nav-quote-icon">▤</span>Request a Quote<span>→</span></a>
+    <a href={QUOTE_HREF} class="nav-quote"><span class="nav-quote-icon">☎</span><span>Schedule a <span class="nav-quote-long">Phone </span>Call</span><span class="nav-quote-arr">→</span></a>
 
     {groups.map((g) => (
       <div class="dd-panel" id={`dd-${g.key}`} data-dd-panel={g.key} hidden>
@@ -88,7 +88,7 @@ const activeKey = active === 'work' || active === 'reviews' ? 'about' : active;
         </div>
         <div class="dd-tile">
           <img src={g.image} alt={g.alt} loading="lazy" class="dd-img" />
-          <a href={QUOTE_HREF} class="dd-quote">Get a Quote →</a>
+          <a href={QUOTE_HREF} class="dd-quote">Schedule a Call →</a>
         </div>
       </div>
     ))}
@@ -104,7 +104,7 @@ const activeKey = active === 'work' || active === 'reviews' ? 'about' : active;
     </div>
     <a href={SITE.phoneHref} aria-label="Call the shop" class="mob-call">☎</a>
   </div>
-  <a href={QUOTE_HREF} class="mob-quote">Request a Quote →</a>
+  <a href={QUOTE_HREF} class="mob-quote">Schedule a Phone Call →</a>
 </div>
 
 <!-- Mobile full-screen menu -->
@@ -130,7 +130,7 @@ const activeKey = active === 'work' || active === 'reviews' ? 'about' : active;
   ))}
   <div class="mm-ctas">
     <a href={SITE.phoneHref} class="mm-call">Call {SITE.phone}</a>
-    <a href={QUOTE_HREF} class="mm-quote" data-menu-close>Request a Quote</a>
+    <a href={QUOTE_HREF} class="mm-quote" data-menu-close>Schedule a Phone Call</a>
   </div>
 </div>
 
@@ -181,7 +181,8 @@ const activeKey = active === 'work' || active === 'reviews' ? 'about' : active;
   .nav-quote:hover { background: #a8141c; color: #fff; }
   .nav-quote-icon { font-size: 20px; }
   /* Smallest desktop width: drop the quote icon so the menu fits beside the button */
-  @media (max-width: 1099px) { .nav-quote-icon { display: none; } }
+  @media (max-width: 1379px) { .nav-quote-long, .nav-quote-arr { display: none; } .nav-quote { padding: 0 16px; } }
+  @media (max-width: 1199px) { .nav-quote-icon { display: none; } }
 
   .dd-panel {
     display: grid; position: absolute; top: 100%; left: 0; right: 0; background: #0b0b0b; border-top: 3px solid var(--red-header);

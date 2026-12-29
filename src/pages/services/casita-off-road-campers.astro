@@ -75,7 +75,7 @@ const faqSchema = {
         <ul class="ticks">{STOCK_UPGRADE.features.map((f) => <li>{f}</li>)}</ul>
         <div class="buy">
           <div><span class="from">Starting at</span><span class="price">{STOCK_UPGRADE.price}</span></div>
-          <a class="btn hv-8fe276" href={casitaQuote('stock-upgrade')}>Quote this build →</a>
+          <a class="btn hv-8fe276" href={casitaQuote('stock-upgrade')}>Talk about this build →</a>
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@ const faqSchema = {
             <div class="price">{b.price}</div>
             <p>{b.text}</p>
             <p class="note">{b.note}</p>
-            <a class="btn hv-8fe276" href={casitaQuote(b.key)}>Quote this build →</a>
+            <a class="btn hv-8fe276" href={casitaQuote(b.key)}>Talk about this build →</a>
           </div>
         ))}
       </div>
@@ -164,7 +164,7 @@ const faqSchema = {
     <div class="head"><div class="kick">Stay out longer</div><h2 class="h">Off-Grid Solar</h2>
       <p class="lead">We install solar packages on Casitas and other off-road campers, so you can camp without hookups. Every system is quoted to fit. Tell us what you want to run and how long you like to stay out.</p></div>
     <div class="solar">{solar.map((s) => <figure><img src={s.image} alt={s.alt} loading="lazy" style={s.pos ? `object-position:${s.pos}` : undefined}><figcaption>{s.title}</figcaption></figure>)}</div>
-    <div class="center"><a class="btn hv-8fe276" href={casitaQuote('solar')}>Get a solar quote →</a></div>
+    <div class="center"><a class="btn hv-8fe276" href={casitaQuote('solar')}>Schedule a Phone Call →</a></div>
   </div>
 </section>
 
@@ -194,7 +194,7 @@ const faqSchema = {
   image="/uploads/work/img-94681.webp"
   kicker="Ready to roam?"
   title="Tell Us About Your Camper"
-  text="Send your camper's year and model, the build you want and a few photos. We'll get back to you with a quote."
+  text="Send your camper's year and model, the build you want and a few photos. We'll call you to talk it through."
   quoteHref={casitaQuote()}
 />
 <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
