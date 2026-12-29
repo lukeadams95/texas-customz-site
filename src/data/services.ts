@@ -10,7 +10,8 @@ export type Service = {
   title: string;
   /** Short label for the jump links at the top of the page */
   short: string;
-  text: string;
+  /** One paragraph, or a list of paragraphs */
+  text: string | string[];
   points: string[];
   image: string;
   alt: string;
@@ -84,7 +85,11 @@ export const TRUCKS: Service[] = [
 export const RVS: Service[] = [
   {
     id: 'rv-roof-replacement', title: 'RV Roof Replacement & Spray-On Roofs', short: 'RV roofs',
-    text: "Your RV's roof takes a beating from Texas sun, storms and hail, and a small leak can turn into big damage fast. We do full replacements and spray-on roof systems for RVs, motorhomes and travel trailers.",
+    text: [
+      'Standard RV roof membranes wear out fast, especially in Texas, where relentless UV rays, blistering summer heat, and sudden storms dry them out, crack the seams, and leave them prone to leaks. Even hail storms that look harmless can bruise and weaken the membrane beneath the surface, creating hidden damage that slowly turns into costly leaks over time.',
+      'Instead of paying to patch or replace a fragile membrane every few years, a lifetime spray-on RV roof liner creates one seamless, waterproof, maintenance-free barrier. Short of a tree falling on it, it\'s indestructible.',
+      'We do full replacements and spray-on roofs for RVs, motorhomes and travel trailers.',
+    ],
     points: ['Full roof replacement', 'Spray-on roof systems', 'Leak repair'],
     compare: [
       { title: 'Full replacement', text: 'Best when the roof or the structure under it is damaged, worn out or leaking in more than one spot.' },

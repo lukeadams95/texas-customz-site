@@ -36,7 +36,7 @@ const faqSchema = {
     <div class:list={['row', { flip: i % 2 }]}>
       <div>
         <h2 class="h">{s.title}</h2>
-        <p>{s.text}</p>
+        {[s.text].flat().map((t) => <p>{t}</p>)}
         {s.compare && (
           <div class="compare">
             {s.compare.map((c) => <div><h3>{c.title}</h3><p>{c.text}</p></div>)}
