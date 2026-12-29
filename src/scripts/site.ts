@@ -130,15 +130,22 @@ const insField = $('[data-ins-field]');
 if (vehicleSelect) {
   const v = VEHICLE_PARAM[params.get('vehicle') ?? ''];
   if (v) vehicleSelect.value = v;
-  const syncIns = () => {
-    if (insField) insField.style.display = /RV|Trailer/.test(vehicleSelect.value) && !/Utility/.test(vehicleSelect.value) ? 'block' : 'none';
-  };
-  vehicleSelect.addEventListener('change', syncIns);
-  syncIns();
 }
+// Only repairs can be insurance claims, so builds, flat tow setups and truck work never ask.
+// "RV Insurance Claim Repairs" already answers the question.
+const CLAIM_SERVICES = ['rv-roof', 'rv-paint-body', 'rv-fiberglass', 'trailer-repairs'].map((k) => SERVICE_PARAM[k]);
 if (serviceSelect) {
   const s = SERVICE_PARAM[params.get('service') ?? ''];
   if (s) serviceSelect.value = s;
+  const syncIns = () => {
+    if (!insField) return;
+    const ask = CLAIM_SERVICES.includes(serviceSelect.value);
+    insField.style.display = ask ? 'block' : 'none';
+    // A disabled field is left out of the submission.
+    $<HTMLSelectElement>('select', insField)!.disabled = !ask;
+  };
+  serviceSelect.addEventListener('change', syncIns);
+  syncIns();
 }
 const details = $<HTMLTextAreaElement>('[data-quote-form] textarea[name="details"]');
 const build = BUILD_PARAM[params.get('build') ?? ''];
