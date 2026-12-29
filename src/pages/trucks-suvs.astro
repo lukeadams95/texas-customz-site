@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import ServicesPage from '../components/ServicesPage.astro';
+import { TRUCKS, TRUCK_BRANDS, TRUCK_FAQS } from '../data/services';
+---
+<Base title="Truck & SUV Lift Kits, Suspension & Accessories in Bryan, TX | Texas Customs and Accessories" description="Lift and leveling kits, suspension, re-gearing, alignments, wheels and tires, bumpers, lighting, fabrication and paint for trucks and SUVs in Bryan, TX." active="truck">
+<ServicesPage
+  hero={{
+    image: '/uploads/work/20210616-181843.webp',
+    kicker: 'Everything we do for',
+    title: 'Trucks & SUVs',
+    text: 'Lift kits, suspension, wheels, bumpers, paint and more, all done in our Bryan shop since 2004.',
+  }}
+  services={TRUCKS}
+  brands={TRUCK_BRANDS}
+  faqs={TRUCK_FAQS}
+  review={{
+    quote: '"I spoke to several other shops that said they could not do it and keep my brush guard. I walked in on Monday morning and asked if they could have it complete so I can leave on a trip Saturday morning. They got it done a day early, and the setup worked flawlessly. I will continue to use these guys."',
+    initials: 'CH',
+    name: 'Cameron Hicks',
+  }}
+  cta={{ kicker: "Let's build it", title: 'Ready to Upgrade Your Truck?' }}
+  quoteHref="/request-a-quote/?vehicle=Truck#quote-form"
+/>
+</Base>

@@ -1,0 +1,130 @@
+---
+// Layout shared by the two all-in-one service pages (/trucks-suvs/ and /rvs-trailers/).
+// Content lives in src/data/services.ts.
+import ServiceHero from './sections/ServiceHero.astro';
+import ReviewSpotlight from './sections/ReviewSpotlight.astro';
+import CtaBanner from './sections/CtaBanner.astro';
+import type { Service, Brand, Faq } from '../data/services';
+
+interface Props {
+  hero: { image: string; kicker: string; title: string; text: string };
+  services: Service[];
+  brands: Brand[];
+  faqs: Faq[];
+  review: { quote: string; initials: string; name: string };
+  cta: { kicker: string; title: string };
+  quoteHref: string;
+}
+const { hero, services, brands, faqs, review, cta, quoteHref } = Astro.props;
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<ServiceHero {...hero} quoteHref={quoteHref} />
+
+<nav class="jump" aria-label="On this page">
+  <div class="jump-in">
+    {services.map((s) => <a href={`#${s.id}`}>{s.short}</a>)}
+    <slot name="jump" />
+  </div>
+</nav>
+
+{services.map((s, i) => (
+  <section class:list={['sec', i % 2 ? 'white' : 'light']} id={s.id}>
+    <div class:list={['row', { flip: i % 2 }]}>
+      <div>
+        <h2 class="h">{s.title}</h2>
+        <p>{s.text}</p>
+        {s.compare && (
+          <div class="compare">
+            {s.compare.map((c) => <div><h3>{c.title}</h3><p>{c.text}</p></div>)}
+          </div>
+        )}
+        <ul class="ticks">{s.points.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <img src={s.image} alt={s.alt} loading={i ? 'lazy' : 'eager'} style={s.pos ? `object-position:${s.pos}` : undefined}>
+    </div>
+  </section>
+))}
+
+<slot />
+
+<section class="sec dark" id="brands">
+  <div class="wrap">
+    <div class="head"><h2 class="h">Brands We Install</h2></div>
+    <div class="brands">
+      {brands.map((b) => <figure><img src={b.image} alt={b.alt} loading="lazy"><figcaption>{b.title}</figcaption></figure>)}
+    </div>
+  </div>
+</section>
+
+<ReviewSpotlight {...review} />
+
+<section class="sec white" id="faqs">
+  <div class="faq">
+    <div class="head"><div class="kick">Good questions</div><h2 class="h">Before You Call</h2></div>
+    <div class="faq-list">
+      {faqs.map((f, i) => (
+        <div class="faq-item">
+          <button type="button" data-faq-toggle><span>{f.q}</span><span class="faq-icon">{i === 0 ? '–' : '+'}</span></button>
+          <div class="faq-a" style={`display:${i === 0 ? 'block' : 'none'}`}>{f.a}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CtaBanner {...cta} quoteHref={quoteHref} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<style>
+  section[id] { scroll-margin-top: 112px; }
+  .sec { padding: clamp(48px, 6vw, 80px) var(--sidePad); font-family: var(--font-body); }
+  .light { background: #f2f0ec; }
+  .white { background: #fff; }
+  .dark { background: #0b0b0b; color: #fff; }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  .head { margin-bottom: 40px; text-align: center; }
+  .kick { font-family: var(--font-script); font-size: 22px; line-height: 1.4; color: var(--red); margin-bottom: 8px; }
+  .h { font-family: var(--font-script); font-weight: 400; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.35; margin: 0; }
+
+  .jump { background: #1a1a1a; }
+  .jump-in { max-width: 1384px; margin: 0 auto; padding: 6px var(--sidePad); display: flex; flex-wrap: wrap; column-gap: 28px; }
+  .jump :global(a) { color: #fff; font-family: var(--font-ui); font-weight: 700; font-size: 15px; padding: 11px 0; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 5px; }
+  .jump :global(a:hover) { color: #ff4a58; }
+
+  .row { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
+  .row .h { color: #0b0b0b; }
+  .row p { font-size: 18px; line-height: 1.7; color: #3a3a3a; margin: 18px 0 0; max-width: 62ch; }
+  .row > img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .ticks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px 24px; font-size: 17px; line-height: 1.45; font-weight: 700; color: #141414; }
+  .ticks li { padding-left: 28px; position: relative; }
+  .ticks li::before { content: ''; position: absolute; left: 3px; top: 3px; width: 7px; height: 13px; border: solid var(--red); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px 28px; margin-top: 24px; }
+  .compare > div { border-top: 3px solid var(--red); padding-top: 12px; }
+  .compare h3 { font-family: var(--font-ui); font-weight: 800; font-size: 18px; margin: 0; color: #0b0b0b; }
+  .compare p { font-size: 16px; line-height: 1.55; margin: 6px 0 0; }
+
+  .brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+  figure { margin: 0; width: min(100%, 300px); }
+  figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; }
+  figcaption { font-family: var(--font-ui); font-weight: 800; font-size: 17px; margin-top: 12px; text-align: center; }
+
+  .faq { max-width: 860px; margin: 0 auto; }
+  .faq-list { border-top: 1px solid #e2e2e2; }
+  .faq-item { border-bottom: 1px solid #e2e2e2; }
+  .faq button {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; background: transparent;
+    border: 0; cursor: pointer; padding: 22px 0; font-family: var(--font-ui); font-weight: 800; font-size: 17px; color: #0b0b0b;
+  }
+  .faq-icon { color: var(--red); font-size: 26px; line-height: 1; flex: none; }
+  .faq-a { padding: 0 0 24px; font-size: 17px; line-height: 1.7; color: #3a3a3a; }
+
+  @media (min-width: 900px) {
+    .row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; }
+    .row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+    .flip > img { order: -1; }
+  }
+</style>

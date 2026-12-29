@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import ServicesPage from '../components/ServicesPage.astro';
+import { RVS, RV_BRANDS, RV_FAQS } from '../data/services';
+---
+<Base title="RV, Motorhome & Trailer Repair in Bryan, TX | Texas Customs and Accessories" description="RV roof replacement, spray-on roofs, paint and body, fiberglass, insurance claim repairs, trailer repairs and flat tow setups in Bryan, TX." active="rv">
+<ServicesPage
+  hero={{
+    image: '/uploads/work/20250115-160059.webp',
+    kicker: 'Everything we do for',
+    title: 'RVs, Motorhomes & Trailers',
+    text: 'Roofs, paint and body, fiberglass, trailer repairs and flat tow setups, all done in our Bryan shop.',
+  }}
+  services={RVS}
+  brands={RV_BRANDS}
+  faqs={RV_FAQS}
+  review={{
+    quote: '"We had a broken leaf spring on our fifth wheel. We were on a trip to the coast and no one could help us. Found these wonderful folks, pulled in and Chris got right on it. Had us fixed up in a couple of hours and back on the road. They saved our entire trip."',
+    initials: 'WG',
+    name: 'Wade Griffin',
+  }}
+  cta={{ kicker: "Let's fix it", title: 'Ready to Get Your RV Looking Right?' }}
+  quoteHref="/request-a-quote/?vehicle=RV#quote-form"
+>
+  <a slot="jump" href="/services/casita-off-road-campers/">Casita builds →</a>
+  <section class="casita">
+    <div>
+      <h2>Got a Casita or Off-Road Camper?</h2>
+      <p>We build stronger chassis, off-road suspension and solar for Casitas. See the builds and prices.</p>
+    </div>
+    <a class="hv-d88d57" href="/services/casita-off-road-campers/">See Casita builds →</a>
+  </section>
+</ServicesPage>
+</Base>
+
+<style>
+  .casita { background: var(--red); color: #fff; padding: 40px max(var(--sidePad), calc((100vw - 1320px) / 2)); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; font-family: var(--font-body); }
+  .casita h2 { font-family: var(--font-script); font-weight: 400; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.35; margin: 0; }
+  .casita p { font-size: 18px; line-height: 1.6; margin: 8px 0 0; max-width: 62ch; }
+  .casita a { background: #0b0b0b; color: #fff; padding: 16px 28px; font-family: var(--font-ui); font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: .06em; }
+</style>

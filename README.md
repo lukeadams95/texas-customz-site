@@ -1,6 +1,6 @@
 # Texas Customs and Accessories website
 
-A static [Astro](https://astro.build) build of the Texas Customs homepage design exported from Claude Design. It has 24 pages, a shared header and footer, and a small amount of vanilla JS.
+A static [Astro](https://astro.build) build of the Texas Customs homepage design exported from Claude Design. It has 12 pages, a shared header and footer, and a small amount of vanilla JS.
 
 ## Commands
 
@@ -19,6 +19,7 @@ Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). Set the h
 src/
   data/site.ts          Phone, address, hours, socials, nav + service lists (edit once, used everywhere)
   data/work.ts          Our Work projects + categories
+  data/services.ts      Everything on the Trucks & SUVs and RVs & Trailers pages
   data/casita.ts        Casita & off-road camper builds: prices, options and FAQs
   data/faq-schema.json  FAQPage structured data (FAQ page only)
   layouts/Base.astro    <head>, SEO meta, LocalBusiness schema, header/footer wrapper
@@ -27,7 +28,7 @@ src/
     Footer.astro        Footer + mobile sticky call bar
     WorkGallery.astro   Filterable gallery + lightbox
     sections/           Sections shared by many pages (service hero, CTA banner, review spotlight, ...)
-  pages/                One file per URL (services live under pages/services/)
+  pages/                One file per URL (trucks-suvs and rvs-trailers list every service)
   scripts/site.ts       Menus, accordions, form prefill/submit, gallery
   scripts/forms.ts      Form delivery hook (see below)
   styles/global.css     Brand tokens, hover classes, responsive layout values
@@ -41,7 +42,7 @@ The page markup keeps the prototype's inline styles, so the site matches the des
 
 ### URLs and query params
 
-- `/request-a-quote/?vehicle=RV&service=rv-roof#quote-form` pre-selects the form. The homepage hero dropdown and every service page's quote buttons use this. Casita builds also pass `&build=roamer-air` to name the build in Project Details.
+- `/request-a-quote/?vehicle=RV&service=rv-roof#quote-form` pre-selects the form. The homepage hero dropdown and every service page's call buttons use this. Casita builds also pass `&build=roamer-air` to name the build in Project Details.
 - `/our-work/?category=trailers` pre-selects a gallery filter.
 
 ## Forms
