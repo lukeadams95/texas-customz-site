@@ -26,7 +26,7 @@ export const TRUCKS: Service[] = [
   {
     id: 'lift-kits-leveling-kits', title: 'Lift Kits & Leveling Kits', short: 'Lift & leveling kits',
     text: "Whether you want a full suspension lift or just want to level out the front end, we handle the install and everything that comes with it. We look at the whole setup: steering, gearing, driveshaft, alignment and your safety sensors, so your truck looks right and drives right.",
-    points: ['Suspension lift kits', 'Front leveling kits', 'Help picking the right setup'],
+    points: ['Suspension lift kits', 'Front leveling kits', 'Help picking the right setup', 'Lift kit matched with your wheel and tire package for proper clearance and fit'],
     compare: [
       { title: 'Leveling kit', text: 'Raises the front so your truck sits level, with room for slightly bigger tires. Simpler and more budget-friendly.' },
       { title: 'Suspension lift kit', text: 'Raises the whole truck for more ground clearance and room for much bigger wheels and tires.' },
@@ -50,8 +50,8 @@ export const TRUCKS: Service[] = [
   },
   {
     id: 'alignments', title: 'Alignments', short: 'Alignments',
-    text: "We perform alignments based on how the vehicle handles, not just what a computer tells us. Whether it's after a lift, a leveling kit, or steering work, we want your truck or SUV to drive right.",
-    points: ['Aligned by feel', 'After a lift or leveling kit', 'After steering work'],
+    text: "We laser align your vehicle, then confirm it on a road test drive. Whether it's after a lift, a leveling kit, or steering work, we want your truck or SUV to drive right.",
+    points: ['Laser aligned, confirmed on road test drive', 'Suspension inspections', 'After a lift or leveling kit', 'After steering work'],
     image: '/uploads/work/20210622-154836.webp', alt: 'Chevy Silverado dually on the alignment rack',
   },
   {
@@ -63,7 +63,8 @@ export const TRUCKS: Service[] = [
   {
     id: 'bumpers-lighting-accessories', title: 'Bumpers, Lighting & Accessories', short: 'Bumpers & lighting',
     text: 'From heavy-duty bumpers and lighting to color-matched parts, we help truck and SUV owners customize their vehicle.',
-    points: ['Heavy-duty bumpers', 'Lighting upgrades', 'Color-matched bumpers and mirrors', 'Color-matched door handles and emblems'],
+    points: ['Heavy-duty bumpers', 'Lighting upgrades', 'Halogen to LED headlights and fog lights', 'Color-matched bumpers and mirrors', 'Color-matched door handles and emblems'],
+    compare: [{ title: 'Dealer for', text: 'Morimoto, Rigid Industries, Baja Designs and Rough Country.' }],
     image: '/uploads/work/20210910-115310.webp', alt: 'GMC Sierra with a new front bumper and LED lighting',
   },
   {
@@ -138,7 +139,7 @@ const MOBILE_FAQ: Faq = { q: 'Do you come to me?', a: "No. All work is done at o
 export const TRUCK_FAQS: Faq[] = [
   { q: "What's the difference between a lift kit and a leveling kit?", a: 'A leveling kit raises the front of your truck so it sits level with the rear. A suspension lift kit raises the whole truck for more ground clearance and room for bigger tires.' },
   { q: 'Do I need to re-gear after a lift?', a: "It depends on how much bigger your tires are. Larger tires can make your truck feel sluggish, and re-gearing the differentials restores that performance. We'll let you know if your setup needs it." },
-  { q: 'Do you do an alignment after the install?', a: 'Yes. We align your truck based on how it actually handles on the road, not just what the alignment machine says.' },
+  { q: 'Do you do an alignment after the install?', a: 'Yes. We laser align your truck, then confirm it on a road test drive.' },
   { q: 'Will a lift or new bumper affect my safety sensors?', a: 'It can, which is why we check them. We make sure your safety features are compatible with your new setup and working properly before your truck leaves the shop.' },
   { q: 'Can you color match accessories to my vehicle?', a: 'Yes. We offer color-matched accessories such as bumpers, mirrors, door handles and emblems.' },
   { q: 'Will you take on an unusual project?', a: 'Yes. We specialize in special requests, and we do oddball jobs.' },
