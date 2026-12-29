@@ -16,7 +16,7 @@ export type Service = {
   alt: string;
   /** CSS object-position for the photo */
   pos?: string;
-  /** Optional side-by-side comparison under the text */
+  /** Optional titled notes under the text: a side-by-side comparison, or a single dealer note */
   compare?: { title: string; text: string }[];
 };
 export type Brand = { title: string; image: string; alt: string };
@@ -35,14 +35,17 @@ export const TRUCKS: Service[] = [
   },
   {
     id: 'suspension-steering', title: 'Suspension & Steering Repair', short: 'Suspension & steering',
-    text: 'Steering and suspension go hand in hand. Along with lift and leveling kits, we handle steering repairs and upgrades so your truck or SUV handles the way it should.',
-    points: ['Ball joints', 'Tie rods', 'Wheel bearings', 'Brakes'],
+    text: "Steering and suspension go hand in hand. Along with lift and leveling kits, we handle steering repairs and upgrades so your truck or SUV handles the way it should. Before a lift kit goes on, we inspect the suspension to make sure it's safe.",
+    points: ['Suspension inspection before a lift kit', 'Ball joints', 'Tie rods', 'Wheel bearings', 'Brakes'],
     image: '/uploads/work/img-2344.webp', alt: 'Lifted Dodge Ram showing new suspension components',
   },
   {
     id: 'regearing-driveshafts', title: 'Re-Gearing & Driveshafts', short: 'Re-gearing',
     text: "Larger tires can make your truck feel sluggish. Re-gearing the differentials restores that performance, and we handle the driveshaft work so the whole setup works together.",
-    points: ['Differential re-gearing', 'Driveshaft installations', 'Done alongside your lift kit'],
+    points: ['Differential re-gearing', 'Driveshaft installations', 'Differentials & lockers', 'Axles & hubs'],
+    compare: [
+      { title: 'Yukon Gear & Axle dealer', text: 'An aftermarket drivetrain brand best known for ring-and-pinion gear sets, axle shafts, differentials, lockers, and rebuild kits for off-road 4x4s, trucks, and performance/classic builds.' },
+    ],
     image: '/uploads/work/20181108-163133.webp', alt: 'Lifted Toyota Tacoma with larger tires',
   },
   {
