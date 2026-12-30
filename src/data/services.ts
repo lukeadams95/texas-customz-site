@@ -15,6 +15,8 @@ export type Service = {
   points: string[];
   image: string;
   alt: string;
+  width?: number;
+  height?: number;
   /** CSS object-position for the photo */
   pos?: string;
   /** Optional titled notes under the text: a side-by-side comparison, or a single dealer note */
@@ -32,13 +34,13 @@ export const TRUCKS: Service[] = [
       { title: 'Leveling kit', text: 'Raises the front so your truck sits level, with room for slightly bigger tires. Simpler and more budget-friendly.' },
       { title: 'Suspension lift kit', text: 'Raises the whole truck for more ground clearance and room for much bigger wheels and tires.' },
     ],
-    image: '/uploads/work/20260501-163503.webp', alt: 'Lifted Ford F-250 on aftermarket wheels and tires',
+    image: '/uploads/work/toyota-tundra-bds-fox-lift-hero-bryan-tx-01.webp', alt: 'Gray Toyota Tundra with a BDS Fox lift driving through dry grass', width: 1600, height: 900,
   },
   {
     id: 'suspension-steering', title: 'Suspension & Steering Repair', short: 'Suspension & steering',
     text: "Steering and suspension go hand in hand. Along with lift and leveling kits, we handle steering repairs and upgrades so your truck or SUV handles the way it should. Before a lift kit goes on, we inspect the suspension to make sure it's safe.",
     points: ['Suspension inspection before a lift kit', 'Ball joints', 'Tie rods', 'Wheel bearings', 'Brakes'],
-    image: '/uploads/work/img-2344.webp', alt: 'Lifted Dodge Ram showing new suspension components',
+    image: '/uploads/work/toyota-tundra-bds-fox-lift-bryan-tx-03.webp', alt: 'Close-up of a Fox shock absorber on the lifted suspension of a Toyota Tundra', width: 1600, height: 1066,
   },
   {
     id: 'regearing-driveshafts', title: 'Re-Gearing & Driveshafts', short: 'Re-gearing',
@@ -47,7 +49,7 @@ export const TRUCKS: Service[] = [
     compare: [
       { title: 'Yukon Gear & Axle dealer', text: 'An aftermarket drivetrain brand best known for ring-and-pinion gear sets, axle shafts, differentials, lockers, and rebuild kits for off-road 4x4s, trucks, and performance/classic builds.' },
     ],
-    image: '/uploads/work/20181108-163133.webp', alt: 'Lifted Toyota Tacoma with larger tires',
+    image: '/uploads/work/jeep-regear-cropped-bryan-tx-01.webp', alt: 'Differential and pinion gear assembly from a Jeep re-gear, with the Jeep raised on a shop lift', width: 1280, height: 1600, pos: 'center bottom',
   },
   {
     id: 'alignments', title: 'Alignments', short: 'Alignments',
@@ -59,14 +61,14 @@ export const TRUCKS: Service[] = [
     id: 'wheels-tires', title: 'Wheels & Tires', short: 'Wheels & tires',
     text: 'Wheels and tires are one of the most popular upgrades for truck and SUV owners. We handle them along with lift and leveling kits, so everything works together.',
     points: ['Wheel upgrades', 'Tire upgrades', 'Paired with your lift'],
-    image: '/uploads/work/20210910-115301.webp', alt: 'GMC Sierra on polished aftermarket wheels',
+    image: '/uploads/work/toyota-sequoia-wheels-tires-bryan-tx-05.webp', alt: 'Custom black Toyota Sequoia with off-road wheels and tires parked near a lake', width: 1600, height: 900,
   },
   {
     id: 'bumpers-lighting-accessories', title: 'Bumpers, Lighting & Accessories', short: 'Bumpers & lighting',
     text: 'From heavy-duty bumpers and lighting to color-matched parts, we help truck and SUV owners customize their vehicle.',
     points: ['Heavy-duty bumpers', 'Lighting upgrades', 'Halogen to LED headlights and fog lights', 'Koning Rock Lights: 8, 12 and 16-piece kits with a 2-year warranty', 'Color-matched bumpers and mirrors', 'Color-matched door handles and emblems'],
     compare: [{ title: 'Dealer for', text: 'Morimoto, Rigid Industries, Baja Designs and Rough Country.' }],
-    image: '/uploads/work/20210910-115310.webp', alt: 'GMC Sierra with a new front bumper and LED lighting',
+    image: '/uploads/work/ford-f250-color-matched-fabfours-bryan-tx-01.webp', alt: 'White Ford F-250 with a matching white Fab Fours front bumper and grille guard', width: 1600, height: 1066,
   },
   {
     id: 'fabrication-welding-paint-body', title: 'Fabrication, Welding & Custom Paint', short: 'Fabrication & paint',
