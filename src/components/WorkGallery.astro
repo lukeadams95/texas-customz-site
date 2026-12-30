@@ -20,7 +20,7 @@ const chips = [{ key: 'all', label: 'All' }, ...WORK_CATEGORIES.filter((c) => pr
       {PROJECTS.map((p, i) => (
         <a class="tc-tile tile" href={p.image ?? '#'} data-cat={p.cat} data-index={i} data-title={p.title} data-label={labelOf[p.cat]} data-image={p.image}>
           <div class="tc-timg layer stripes"></div>
-          {p.image && <img class="tc-timg layer photo" src={p.thumb ?? p.image} alt={p.title} loading="lazy" decoding="async" />}
+          {p.image && <img class="tc-timg layer photo" src={p.thumb ?? p.image} alt={p.alt ?? p.title} width={p.width} height={p.height} loading="lazy" decoding="async" />}
           <span class="ph">[ Photo — {p.title} ]</span>
           <div class="fade"></div>
           <div class="tc-tdark dark"></div>

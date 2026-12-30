@@ -7,7 +7,7 @@ import CtaBanner from './sections/CtaBanner.astro';
 import type { Service, Brand, Faq } from '../data/services';
 
 interface Props {
-  hero: { image: string; kicker: string; title: string; text: string };
+  hero: { image: string; alt?: string; width?: number; height?: number; kicker: string; title: string; text: string };
   services: Service[];
   brands: Brand[];
   faqs: Faq[];
@@ -44,7 +44,7 @@ const faqSchema = {
         )}
         <ul class="ticks">{s.points.map((p) => <li>{p}</li>)}</ul>
       </div>
-      <img src={s.image} alt={s.alt} loading={i ? 'lazy' : 'eager'} style={s.pos ? `object-position:${s.pos}` : undefined}>
+      <img src={s.image} alt={s.alt} width={s.width ?? 1600} height={s.height ?? 1200} loading={i ? 'lazy' : 'eager'} decoding="async" style={s.pos ? `object-position:${s.pos}` : undefined}>
     </div>
   </section>
 ))}
