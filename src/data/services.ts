@@ -127,7 +127,7 @@ export const RVS: Service[] = [
     id: 'flat-tow-setups', title: 'Flat Tow Setups', short: 'Flat tow',
     text: 'Want to bring your vehicle along behind your motorhome? We install flat tow setups from the brands you know, done in our Bryan shop.',
     points: ['Demco', 'Roadmaster', 'Blue Ox'],
-    image: '/uploads/featured-flat-tow-hitch.webp', alt: 'White Lincoln SUV connected by tow bar to the back of an Allegro motorhome',
+    image: '/uploads/work/20261210-101811.webp', alt: 'Gray SUV flat-towed behind a motorhome outside the Texas Customz shop', width: 1600, height: 1200,
   },
 ];
 
