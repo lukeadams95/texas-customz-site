@@ -49,13 +49,13 @@ export const TRUCKS: Service[] = [
     compare: [
       { title: 'Yukon Gear & Axle dealer', text: 'An aftermarket drivetrain brand best known for ring-and-pinion gear sets, axle shafts, differentials, lockers, and rebuild kits for off-road 4x4s, trucks, and performance/classic builds.' },
     ],
-    image: '/uploads/work/jeep-regear-cropped-bryan-tx-01.webp', alt: 'Differential and pinion gear assembly from a Jeep re-gear, with the Jeep raised on a shop lift', width: 1280, height: 1600, pos: 'center bottom',
+    image: '/uploads/regearing-and-driveshafts.jpg', alt: 'Differential ring gear and pinion gear', width: 660, height: 400,
   },
   {
     id: 'alignments', title: 'Alignments', short: 'Alignments',
     text: "We laser align your vehicle, then confirm it on a road test drive. Whether it's after a lift, a leveling kit, or steering work, we want your truck or SUV to drive right.",
     points: ['Laser aligned, confirmed on road test drive', 'Suspension inspections', 'After a lift or leveling kit', 'After steering work'],
-    image: '/uploads/differential-gears-shop-lift.webp', alt: 'Differential and pinion gear on a shop bench with a truck on the lift behind',
+    image: '/uploads/differential-gears-shop-lift.webp', alt: 'Differential and pinion gear on a shop bench with a truck on the lift behind', width: 1125, height: 843,
   },
   {
     id: 'wheels-tires', title: 'Wheels & Tires', short: 'Wheels & tires',
@@ -74,13 +74,13 @@ export const TRUCKS: Service[] = [
     id: 'fabrication-welding-paint-body', title: 'Fabrication, Welding & Custom Paint', short: 'Fabrication & paint',
     text: 'Our shop is very diversified, with many skill sets and tools. We do fabrication and welding, plus color matching and paint for custom builds. We specialize in special requests, and we do oddball jobs.',
     points: ['Custom fabrication', 'Welding for repairs and custom builds', 'Color matching', 'Paint for custom builds'],
-    image: '/uploads/work/20210918-112911.webp', alt: 'Technician polishing a freshly painted purple hood', pos: 'center 60%',
+    image: '/uploads/work/20211019-071503.webp', alt: 'Chevy pickup with a custom purple paint job in the shop', width: 1600, height: 1200,
   },
   {
     id: 'safety-sensors', title: 'Safety Sensor Compatibility', short: 'Safety sensors',
     text: "Today's trucks and SUVs are loaded with safety sensors. When you add accessories, we make sure these features are compatible and working properly.",
     points: ['Parking aids', 'Blind spot monitoring', 'Adaptive cruise control', 'Front-facing cameras'],
-    image: '/uploads/work/20211021-090357.webp', alt: 'Lifted Chevy Silverado HD with a new front bumper',
+    image: '/uploads/work/20211021-090357.webp', alt: 'Lifted Chevy Silverado HD with a new front bumper', width: 1600, height: 1200,
   },
 ];
 
@@ -97,31 +97,31 @@ export const RVS: Service[] = [
       { title: 'Full replacement', text: 'Best when the roof or the structure under it is damaged, worn out or leaking in more than one spot.' },
       { title: 'Spray-on roof', text: 'A seamless coating sprayed over the roof to seal it and protect it from the weather.' },
     ],
-    image: '/uploads/work/20250609-141346.webp', alt: 'Technician spraying a seamless RV roof coating',
+    image: '/uploads/featured-rv-roof.webp', alt: 'Technician spraying a new seamless roof onto an RV', width: 990, height: 600,
   },
   {
     id: 'rv-paint-and-body', title: 'RV & Motorhome Paint and Body', short: 'Paint & body',
     text: "From a scraped corner to serious storm or collision damage, we repair RV and motorhome bodies and match the paint so it looks right again. It's all done here, so your rig doesn't get passed around between shops.",
     points: ['Collision damage repair', 'Hail and storm damage', 'Paint matching', 'Panel and spot painting'],
-    image: '/uploads/work/20240213-174650.webp', alt: 'Technician spraying primer on an RV body panel', pos: 'center 80%',
+    image: '/uploads/work/20221201-190930.webp', alt: 'RV masked with plastic while its body is prepared for red paint', width: 1600, height: 1200,
   },
   {
     id: 'rv-fiberglass-repair', title: 'RV & Motorhome Fiberglass Repair', short: 'Fiberglass',
     text: 'Damage from storms or collisions can leave your RV or motorhome with cracked or broken fiberglass. We repair it, then do the paint and body work to finish the job.',
     points: ['Cracks and holes', 'Storm and hail damage', 'Refinished to blend in'],
-    image: '/uploads/work/20240226-112415.webp', alt: 'Travel trailer front cap after fiberglass hail repair',
+    image: '/uploads/work/20240104-140025.webp', alt: 'Hyper Lite travel trailer front cap during fiberglass hail repair', width: 1600, height: 1200,
   },
   {
     id: 'rv-insurance-claims', title: 'RV Insurance Claim Repairs', short: 'Insurance claims',
     text: 'When a storm or collision damages your RV or motorhome, we inspect and document the damage, help you through the insurance claim process, and make the repairs.',
     points: ['Hail, wind and collision damage', 'Roofs, fiberglass, paint and body', 'Help with your claim'],
-    image: '/uploads/work/20211110-112716.webp', alt: 'Motorhome collision damage marked up for an insurance repair',
+    image: '/uploads/work/20211110-112716.webp', alt: 'Motorhome collision damage marked up for an insurance repair', width: 1600, height: 1200,
   },
   {
     id: 'trailer-repairs', title: 'Trailer Repairs', short: 'Trailer repairs',
     text: 'From repairs to custom work, we handle all kinds of trailers in our Bryan shop, and we specialize in special requests.',
     points: ['Repairs and welding', 'Custom fabrication', 'Paint and body', 'Oddball jobs'],
-    image: '/uploads/work/20210424-114123.webp', alt: 'Stabilizer jack installed under a trailer frame',
+    image: '/uploads/work/20210424-114123.webp', alt: 'Stabilizer jack installed under a trailer frame', width: 1600, height: 1200,
   },
   {
     id: 'flat-tow-setups', title: 'Flat Tow Setups', short: 'Flat tow',

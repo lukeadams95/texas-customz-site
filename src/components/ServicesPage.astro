@@ -44,7 +44,7 @@ const faqSchema = {
         )}
         <ul class="ticks">{s.points.map((p) => <li>{p}</li>)}</ul>
       </div>
-      <img src={s.image} alt={s.alt} width={s.width ?? 1600} height={s.height ?? 1200} loading={i ? 'lazy' : 'eager'} decoding="async" style={s.pos ? `object-position:${s.pos}` : undefined}>
+      <img src={s.image} alt={s.alt} width={s.width ?? 1600} height={s.height ?? 1200} loading={i ? 'lazy' : 'eager'} decoding="async" style={[`--image-ratio:${s.width ?? 1600} / ${s.height ?? 1200}`, s.pos ? `object-position:${s.pos}` : ''].filter(Boolean).join(';')}>
     </div>
   </section>
 ))}
@@ -98,8 +98,7 @@ const faqSchema = {
   .row { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
   .row .h { color: #0b0b0b; }
   .row p { font-size: 18px; line-height: 1.7; color: #3a3a3a; margin: 18px 0 0; max-width: 62ch; }
-  .row > img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-  #flat-tow-setups .row > img { height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+  .row > img { display: block; width: 100%; height: auto; aspect-ratio: var(--image-ratio, 4 / 3); object-fit: contain; }
   .ticks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px 24px; font-size: 17px; line-height: 1.45; font-weight: 700; color: #141414; }
   .ticks li { padding-left: 28px; position: relative; }
   .ticks li::before { content: ''; position: absolute; left: 3px; top: 3px; width: 7px; height: 13px; border: solid var(--red); border-width: 0 3px 3px 0; transform: rotate(45deg); }
@@ -124,9 +123,8 @@ const faqSchema = {
   .faq-a { padding: 0 0 24px; font-size: 17px; line-height: 1.7; color: #3a3a3a; }
 
   @media (min-width: 900px) {
-    .row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; }
-    .row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 64px; }
+    .row.flip { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
     .flip > img { order: -1; }
-    #flat-tow-setups .row.flip { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   }
 </style>
